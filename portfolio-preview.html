@@ -1,0 +1,1759 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>[xycui] Developer Portfolio · Growtopia Companion Engine & Simulator Suite</title>
+  <style>
+    :root {
+      --bg: #000000;
+      --card: #09090B;
+      --surface: #18181B;
+      --surface-hover: #27272A;
+      --border: #27272A;
+      --border-bright: #3F3F46;
+      --text: #FAFAFA;
+      --text-muted: #A1A1AA;
+      --text-dim: #71717A;
+      --text-inverted: #000000;
+      --accent: #FFFFFF;
+      --mono: "SF Mono", Monaco, "Cascadia Code", "Roboto Mono", Menlo, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #050507;
+      color: var(--text);
+      font-family: var(--sans);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 24px 16px 60px 16px;
+      overflow-x: hidden;
+    }
+
+    /* Top Portfolio Banner */
+    .portfolio-header {
+      text-align: center;
+      margin-bottom: 24px;
+      max-width: 840px;
+    }
+    .badge-tag {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      color: #000000;
+      background: #FFFFFF;
+      padding: 4px 12px;
+      border-radius: 4px;
+      display: inline-block;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+    }
+    h1 {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.6px;
+      margin-bottom: 8px;
+      color: #FFFFFF;
+    }
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 14px;
+      line-height: 1.6;
+      max-width: 680px;
+      margin: 0 auto 16px auto;
+    }
+
+    /* Navigation Bar / Mode Switcher */
+    .nav-tabs-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .nav-tab-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      padding: 8px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .nav-tab-btn:hover {
+      background: var(--surface);
+      border-color: var(--border-bright);
+      color: var(--text);
+    }
+    .nav-tab-btn.active {
+      background: #FFFFFF;
+      color: #000000;
+      border-color: #FFFFFF;
+      font-weight: 800;
+      box-shadow: 0 0 16px rgba(255, 255, 255, 0.2);
+    }
+
+    .view-mode-toggle {
+      display: flex;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 4px;
+      margin-bottom: 24px;
+      gap: 4px;
+    }
+    .view-mode-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .view-mode-btn.active {
+      background: var(--surface);
+      color: #FFFFFF;
+      border: 1px solid var(--border-bright);
+    }
+
+    /* 375 x 812 Interactive Phone Frame */
+    .phone-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: all 0.3s ease;
+    }
+    .phone-container {
+      position: relative;
+      width: 375px;
+      height: 812px;
+      background: #000000;
+      border-radius: 50px;
+      box-shadow: 0 0 0 12px #18181B, 0 0 0 14px #27272A, 0 30px 80px rgba(0, 0, 0, 0.95);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .phone-notch {
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 126px;
+      height: 28px;
+      background: #000000;
+      border-radius: 20px;
+      z-index: 100;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding-right: 12px;
+    }
+    .phone-camera {
+      width: 10px;
+      height: 10px;
+      background: #121215;
+      border-radius: 50%;
+      border: 1px solid #27272A;
+    }
+    .phone-screen {
+      width: 100%;
+      height: 100%;
+      border: none;
+      background-color: #000000;
+    }
+
+    /* STANDALONE WORKBENCH WRAPPER */
+    .workbench-container {
+      width: 100%;
+      max-width: 580px;
+      display: none;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .workbench-container.active {
+      display: flex;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .card-title {
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .reset-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .reset-btn:hover {
+      background: var(--border);
+    }
+
+    /* Subtool Pills */
+    .subtool-bar {
+      display: flex;
+      background: var(--surface);
+      border-radius: 8px;
+      padding: 3px;
+      gap: 4px;
+      margin-bottom: 16px;
+    }
+    .subtool-btn {
+      flex: 1;
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 8px 4px;
+      border-radius: 6px;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s ease;
+    }
+    .subtool-btn.active {
+      background: #FFFFFF;
+      color: #000000;
+    }
+
+    /* Survival Bars */
+    .survival-box {
+      margin-top: 12px;
+      background: #000000;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .survival-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--mono);
+      font-size: 11px;
+    }
+    .survival-label {
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .survival-val {
+      color: #FFFFFF;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    /* Mission Pill Slider */
+    .pill-slider {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 14px;
+      scrollbar-width: thin;
+      scrollbar-color: var(--border) transparent;
+    }
+    .mission-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 12px;
+      cursor: pointer;
+      min-width: 130px;
+      flex-shrink: 0;
+      transition: all 0.15s ease;
+    }
+    .mission-pill.active {
+      background: #FFFFFF;
+      border-color: #FFFFFF;
+    }
+    .mission-pill-title {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 800;
+      color: #FFFFFF;
+      margin-bottom: 2px;
+    }
+    .mission-pill.active .mission-pill-title {
+      color: #000000;
+    }
+    .mission-pill-sub {
+      font-size: 10px;
+      color: var(--text-muted);
+      font-family: var(--mono);
+    }
+    .mission-pill.active .mission-pill-sub {
+      color: #27272A;
+      font-weight: 700;
+    }
+
+    /* Step Sequence Tracker */
+    .step-tracker {
+      background: #000000;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+    }
+    .step-tracker-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .step-mission-name {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 800;
+      color: #FFFFFF;
+    }
+    .step-badge {
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 800;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: var(--text-muted);
+    }
+    .step-badge.win {
+      background: #FFFFFF;
+      color: #000000;
+      border-color: #FFFFFF;
+    }
+    .step-dots {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .step-dot {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 4px 8px;
+      border-radius: 4px;
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--text-dim);
+    }
+    .step-dot.past {
+      border-color: #52525B;
+      color: var(--text-muted);
+    }
+    .step-dot.current {
+      background: #FFFFFF;
+      color: #000000;
+      border-color: #FFFFFF;
+      font-weight: 800;
+    }
+
+    /* 3x4 Star Tactical Grid */
+    .tactical-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .tactical-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 8px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.15s ease;
+      text-align: center;
+    }
+    .tactical-btn:hover {
+      background: #27272A;
+      border-color: var(--border-bright);
+    }
+    .tactical-btn.recommended {
+      background: #FFFFFF;
+      border-color: #FFFFFF;
+      box-shadow: 0 0 12px rgba(255, 255, 255, 0.25);
+    }
+    .tactical-btn.recommended svg {
+      stroke: #000000 !important;
+    }
+    .tactical-btn.recommended .tool-name {
+      color: #000000;
+      font-weight: 800;
+    }
+    .tactical-btn.recommended .tool-code {
+      color: #000000;
+      font-weight: 800;
+    }
+    .tactical-btn.recommended .tool-cat {
+      color: #3F3F46;
+      font-weight: 700;
+    }
+    .tool-code {
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+    .tool-name {
+      font-size: 10px;
+      font-weight: 700;
+      color: #FFFFFF;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      width: 100%;
+    }
+    .tool-cat {
+      font-size: 8px;
+      font-family: var(--mono);
+      color: var(--text-dim);
+      text-transform: uppercase;
+    }
+
+    /* 13-Tool Surgical Tray Grid */
+    .surgery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .surgery-tool-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 6px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      transition: all 0.15s ease;
+      text-align: center;
+    }
+    .surgery-tool-btn:hover {
+      background: #27272A;
+      border-color: var(--border-bright);
+    }
+    .surgery-tool-btn.optimal {
+      background: #FFFFFF;
+      border-color: #FFFFFF;
+      box-shadow: 0 0 12px rgba(255, 255, 255, 0.25);
+    }
+    .surgery-tool-btn.optimal svg {
+      stroke: #000000 !important;
+      fill: none;
+    }
+    .surgery-tool-btn.optimal .st-name {
+      color: #000000;
+      font-weight: 800;
+    }
+    .surgery-tool-btn.optimal .st-desc {
+      color: #27272A;
+      font-weight: 700;
+    }
+    .surgery-tool-btn.disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+    .st-name {
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+    .st-desc {
+      font-size: 8px;
+      color: var(--text-dim);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      width: 100%;
+    }
+
+    /* Smart Assistant Banner */
+    .smart-assistant {
+      background: #000000;
+      border: 1px solid #FFFFFF;
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+    }
+    .sa-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+    }
+    .sa-title {
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 800;
+      color: #000000;
+      background: #FFFFFF;
+      padding: 2px 6px;
+      border-radius: 3px;
+      letter-spacing: 1px;
+    }
+    .sa-move {
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 900;
+      color: #FFFFFF;
+      letter-spacing: 0.5px;
+    }
+    .sa-reason {
+      font-size: 11px;
+      color: var(--text-muted);
+      line-height: 1.4;
+      margin-top: 4px;
+    }
+
+    /* Vitals Strip */
+    .vitals-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      background: #000000;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px;
+      margin-top: 10px;
+      text-align: center;
+    }
+    .vitals-col-label {
+      font-family: var(--mono);
+      font-size: 9px;
+      color: var(--text-dim);
+      margin-bottom: 2px;
+    }
+    .vitals-col-val {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 800;
+      color: #FFFFFF;
+    }
+
+    /* Telemetry / OR Log */
+    .terminal-log {
+      background: #000000;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-family: var(--mono);
+      font-size: 10px;
+      line-height: 1.5;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      max-height: 110px;
+      overflow-y: auto;
+    }
+    .log-line {
+      color: var(--text-muted);
+    }
+    .log-line:first-child {
+      color: #FFFFFF;
+      font-weight: 700;
+    }
+
+    /* SVG Monitor Container */
+    .monitor-canvas-box {
+      width: 100%;
+      height: 160px;
+      background: #000000;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .monitor-hud-tag {
+      position: absolute;
+      top: 6px;
+      left: 8px;
+      font-family: var(--mono);
+      font-size: 9px;
+      color: #71717A;
+      letter-spacing: 1px;
+      z-index: 5;
+    }
+    .monitor-hazard-tag {
+      position: absolute;
+      top: 6px;
+      right: 8px;
+      font-family: var(--mono);
+      font-size: 9px;
+      font-weight: 800;
+      color: #000000;
+      background: #FFFFFF;
+      padding: 1px 6px;
+      border-radius: 2px;
+      z-index: 5;
+      display: none;
+    }
+    .monitor-hazard-tag.active {
+      display: block;
+      animation: blink 0.7s infinite alternate;
+    }
+
+    @keyframes blink {
+      0% { opacity: 1; }
+      100% { opacity: 0.2; }
+    }
+
+    .footer-note {
+      margin-top: 32px;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: #52525B;
+      letter-spacing: 0.5px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Portfolio Header -->
+  <div class="portfolio-header">
+    <div class="badge-tag">[xycui] GROWTOPIA COMPANION & SIMULATOR SUITE</div>
+    <h1>Growtopia Companion Engine & Suite</h1>
+    <p class="subtitle">
+      100% offline-first, pure monochrome OLED styling, and ban-safe mechanics. Built with React Native & Expo Router, featuring rich monochrome inline vector HUD monitors and authentic game state machines.
+    </p>
+
+    <!-- Navigation Tab Switcher for Embedded Phone -->
+    <div class="nav-tabs-bar">
+      <button class="nav-tab-btn" onclick="switchPhoneTab('')">🌾 FARM ENGINE</button>
+      <button class="nav-tab-btn" onclick="switchPhoneTab('craft')">⚒️ RECIPE CRAFT</button>
+      <button class="nav-tab-btn active" id="tabBtnSim" onclick="switchPhoneTab('sim')">⚡ SIMULATOR (ACTIVE)</button>
+      <button class="nav-tab-btn" onclick="switchPhoneTab('events')">📅 EVENT PLAYBOOK</button>
+    </div>
+
+    <!-- View Mode Toggle -->
+    <div class="view-mode-toggle">
+      <button class="view-mode-btn active" id="btnModePhone" onclick="setViewMode('phone')">📱 375x812 PHONE FRAME</button>
+      <button class="view-mode-btn" id="btnModeBench" onclick="setViewMode('bench')">🖥️ STANDALONE SIMULATOR WORKBENCH</button>
+    </div>
+  </div>
+
+  <!-- 1. Interactive 375x812 Phone Viewport -->
+  <div class="phone-wrapper" id="phoneWrapper">
+    <div class="phone-container">
+      <div class="phone-notch">
+        <div class="phone-camera"></div>
+      </div>
+      <iframe id="phoneIframe" class="phone-screen" src="./index.html#/sim" title="xycui Companion Suite"></iframe>
+    </div>
+  </div>
+
+  <!-- 2. Standalone Interactive Simulator Workbench -->
+  <div class="workbench-container" id="workbenchWrapper">
+    <!-- Subtool Toggle -->
+    <div class="subtool-bar">
+      <button class="subtool-btn active" id="btnSubStartopia" onclick="setBenchSubtool('STARTOPIA')">🚀 STARTOPIA VOYAGE</button>
+      <button class="subtool-btn" id="btnSubSurgery" onclick="setBenchSubtool('SURGERY')">🩺 SURGERY OR</button>
+    </div>
+
+    <!-- STARTOPIA SIMULATOR -->
+    <div id="startopiaView">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/>
+              <path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/>
+              <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/>
+              <path d="M12 9V4s3.03.55 4 2c1.08 1.62 0 5 0 5"/>
+            </svg>
+            STARTOPIA ENCOUNTER RADAR
+          </div>
+          <button class="reset-btn" onclick="resetStartopia()">RESET BRIDGE</button>
+        </div>
+
+        <!-- Dynamic SVG Encounter Monitor -->
+        <div class="monitor-canvas-box">
+          <span class="monitor-hud-tag" id="hudMissionCode">RADAR // ACTIVE SECTOR</span>
+          <span class="monitor-hazard-tag" id="hazardAlert">HAZARD DETECTED</span>
+          <svg id="starMonitorSvg" width="100%" height="100%" viewBox="0 0 340 160"></svg>
+        </div>
+
+        <!-- 3 Segmented Survival Bars -->
+        <div class="survival-box">
+          <div class="survival-row">
+            <span class="survival-label">HULL INTEGRITY</span>
+            <span class="survival-val" id="valHull">[■■■■■■■■■■] 100%</span>
+          </div>
+          <div class="survival-row">
+            <span class="survival-label">CREW HEALTH</span>
+            <span class="survival-val" id="valCrew">[■■■■■■■■■■] 100%</span>
+          </div>
+          <div class="survival-row">
+            <span class="survival-label">REPUTATION</span>
+            <span class="survival-val" id="valRep">[■■■■■■■■■■] 100%</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mission Selection & Step Tracking -->
+      <div class="card" style="margin-top: 14px;">
+        <div style="font-family: var(--mono); font-size: 10px; color: var(--text-dim); margin-bottom: 8px;">
+          [ SELECT MISSION SECTOR ]
+        </div>
+        <div class="pill-slider" id="missionSlider"></div>
+
+        <div class="step-tracker">
+          <div class="step-tracker-top">
+            <span class="step-mission-name" id="stepTrackMissionName">Set a Course</span>
+            <span class="step-badge" id="stepBadge">STEP 1 OF 2</span>
+          </div>
+          <div class="step-dots" id="stepDotsContainer"></div>
+        </div>
+
+        <div style="font-family: var(--mono); font-size: 10px; color: var(--text-dim); margin-bottom: 8px;">
+          [ STAR TACTICAL GRID — SELECT REQUIRED TOOL ]
+        </div>
+        <!-- 12-Button Tactical Grid -->
+        <div class="tactical-grid" id="starTacticalGrid"></div>
+
+        <!-- Telemetry Log -->
+        <div class="terminal-log" id="starTelemetryLog">
+          <div class="log-line">&gt; Starship bridge online. Sensor array calibrated.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SURGERY SIMULATOR -->
+    <div id="surgeryView" style="display: none;">
+      <!-- Smart Surgeon Assistant Banner -->
+      <div class="smart-assistant">
+        <div class="sa-top">
+          <span class="sa-title">SMART SURGEON ASSISTANT</span>
+          <span style="font-family: var(--mono); font-size: 9px; color: var(--text-dim);">OPTIMAL MOVE</span>
+        </div>
+        <div class="sa-move" id="saNextTool">ANESTHETIC</div>
+        <div class="sa-reason" id="saNextReason">Patient is awake! Cutting an awake patient will cause panic and severe bleeding.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+              <path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"/>
+            </svg>
+            MEDICAL MONITOR & X-RAY
+          </div>
+          <button class="reset-btn" onclick="resetSurgery()">RESET CASE</button>
+        </div>
+
+        <!-- SVG ECG & Patient Torso X-Ray Monitor -->
+        <div class="monitor-canvas-box" style="height: 190px;">
+          <span class="monitor-hud-tag" id="hudSurgTag">ECG: NORMAL · VITALS MONITORED</span>
+          <svg id="surgMonitorSvg" width="100%" height="100%" viewBox="0 0 340 190"></svg>
+        </div>
+
+        <!-- Vitals Strip -->
+        <div class="vitals-strip">
+          <div>
+            <div class="vitals-col-label">STATUS</div>
+            <div class="vitals-col-val" id="vitStatus">AWAKE</div>
+          </div>
+          <div>
+            <div class="vitals-col-label">BODY TEMP</div>
+            <div class="vitals-col-val" id="vitTemp">98.6°F</div>
+          </div>
+          <div>
+            <div class="vitals-col-label">SANITATION</div>
+            <div class="vitals-col-val" id="vitSan">CLEAN</div>
+          </div>
+          <div>
+            <div class="vitals-col-label">BLEEDING</div>
+            <div class="vitals-col-val" id="vitBleed">LVL 0</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Malady Selection & 13 Tool Tray -->
+      <div class="card" style="margin-top: 14px;">
+        <div style="font-family: var(--mono); font-size: 10px; color: var(--text-dim); margin-bottom: 8px;">
+          [ SELECT SURGICAL MALADY ]
+        </div>
+        <div class="pill-slider" id="maladySlider"></div>
+
+        <div style="font-family: var(--mono); font-size: 10px; color: var(--text-dim); margin-bottom: 8px;">
+          [ SURGICAL INSTRUMENTS TRAY ]
+        </div>
+        <!-- 13-Tool Tray Grid -->
+        <div class="surgery-grid" id="surgeryToolGrid"></div>
+
+        <!-- OR Action Log -->
+        <div class="terminal-log" id="surgLog">
+          <div class="log-line">&gt; Patient admitted to OR. Prepare surgical tray.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-note">
+    [375 x 812 Mobile Viewport] · React Native (Expo SDK 57) · TypeScript · Pure Monochrome OLED Architecture
+  </div>
+
+  <!-- SCRIPT LOGIC -->
+  <script>
+    // Tab switching for embedded phone (4 tabs: Farm, Craft, Sim, Events)
+    function switchPhoneTab(tab) {
+      if (tab === 'vault') tab = 'sim';
+      document.querySelectorAll('.nav-tab-btn').forEach(btn => btn.classList.remove('active'));
+      const iframe = document.getElementById('phoneIframe');
+      
+      // Determine target path
+      let targetHash = tab ? '#/' + tab : '#/';
+      iframe.src = './index.html' + targetHash;
+
+      // Highlight corresponding tab button across 4 tabs
+      const activeBtn = Array.from(document.querySelectorAll('.nav-tab-btn')).find(b => {
+        if (!tab && b.innerText.includes('FARM')) return true;
+        if (tab && b.innerText.toLowerCase().includes(tab)) return true;
+        return false;
+      });
+      if (activeBtn) activeBtn.classList.add('active');
+    }
+
+    // View Mode Switcher
+    function setViewMode(mode) {
+      const phone = document.getElementById('phoneWrapper');
+      const bench = document.getElementById('workbenchWrapper');
+      const btnPhone = document.getElementById('btnModePhone');
+      const btnBench = document.getElementById('btnModeBench');
+
+      if (mode === 'phone') {
+        phone.style.display = 'flex';
+        bench.classList.remove('active');
+        btnPhone.classList.add('active');
+        btnBench.classList.remove('active');
+      } else {
+        phone.style.display = 'none';
+        bench.classList.add('active');
+        btnPhone.classList.remove('active');
+        btnBench.classList.add('active');
+        renderStartopiaMonitor();
+        renderSurgeryMonitor();
+      }
+    }
+
+    function setBenchSubtool(tool) {
+      document.getElementById('btnSubStartopia').classList.toggle('active', tool === 'STARTOPIA');
+      document.getElementById('btnSubSurgery').classList.toggle('active', tool === 'SURGERY');
+      document.getElementById('startopiaView').style.display = tool === 'STARTOPIA' ? 'block' : 'none';
+      document.getElementById('surgeryView').style.display = tool === 'SURGERY' ? 'block' : 'none';
+      if (tool === 'STARTOPIA') renderStartopiaMonitor();
+      if (tool === 'SURGERY') renderSurgeryMonitor();
+    }
+
+    // ==========================================
+    // 1. STARTOPIA DATA & MECHANICS
+    // ==========================================
+    const STARTOPIA_TOOLS = [
+      { id: 'drone', name: 'Tactical Drone', code: 'DRN', cat: 'OFFENSE' },
+      { id: 'shield', name: 'HyperShields', code: 'SHD', cat: 'DEFENSE' },
+      { id: 'teleport', name: 'Teleporter Charge', code: 'TEL', cat: 'SPECIAL' },
+      { id: 'scanner', name: 'Quadriscanner', code: 'SCN', cat: 'UTILITY' },
+      { id: 'blaster', name: 'Gigablaster', code: 'BLS', cat: 'OFFENSE' },
+      { id: 'torpedo', name: 'Growton Torpedo', code: 'TRP', cat: 'OFFENSE' },
+      { id: 'galactibolt', name: 'Galactibolt', code: 'BLT', cat: 'REPAIR' },
+      { id: 'meds', name: 'Space Meds', code: 'MED', cat: 'MEDICAL' },
+      { id: 'ai', name: 'AI Brain', code: 'AI', cat: 'TECH' },
+      { id: 'diplomat', name: 'Cyborg Diplomat', code: 'DIP', cat: 'DIPLOMACY' },
+      { id: 'supplies', name: 'Star Supplies', code: 'SUP', cat: 'CARGO' },
+      { id: 'docs', name: 'Stellar Docs', code: 'DOC', cat: 'DATA' },
+    ];
+
+    const STARTOPIA_MISSIONS = [
+      { id: 'set_course', name: 'Set a Course', seq: ['drone', 'docs'], reward: '1x Token' },
+      { id: 'standard_attack', name: 'Standard Attack', seq: ['drone', 'shield', 'torpedo', 'torpedo'], reward: '2x Tokens' },
+      { id: 'data_run', name: 'Data Run', seq: ['drone', 'teleport', 'scanner', 'teleport', 'docs'], reward: '3x Tokens' },
+      { id: 'bug_hunt', name: 'Xenoid / Bug Hunt', seq: ['drone', 'teleport', 'scanner', 'blaster', 'teleport'], reward: '3x Tokens' },
+      { id: 'salvage_run', name: 'Salvage Run', seq: ['drone', 'teleport', 'scanner', 'teleport'], reward: '2x Tokens' },
+      { id: 'solar_impact', name: 'Solar Impact!', seq: ['shield', 'galactibolt', 'meds', 'ai', 'drone'], reward: '4x Tokens' },
+      { id: 'ancient_temple', name: 'Ancient Temple', seq: ['drone', 'diplomat', 'supplies', 'docs'], reward: '4x Tokens' },
+      { id: 'cryonite_crisis', name: 'Cryonite Crisis', seq: ['teleport', 'scanner', 'blaster', 'scanner', 'ai', 'ai', 'shield', 'docs', 'teleport'], reward: '10x Tokens' },
+    ];
+
+    let currentMission = STARTOPIA_MISSIONS[0];
+    let starStepIndex = 0;
+    let hull = 100, crew = 100, rep = 100;
+    let isHazard = false;
+    let missionDone = false;
+
+    // SVG Artwork Generators for Startopia Tools
+    function getStartopiaIconSvg(id, color = '#FFFFFF') {
+      switch (id) {
+        case 'drone':
+          return `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="1.8">
+            <circle cx="12" cy="12" r="3.5"/>
+            <path d="M7 7l-3-3m0 0h4m-4 0v4"/>
+            <path d="M17 7l3-3m0 0h-4m4 0v4"/>
+            <path d="M7 17l-3 3m0 0h4m-4 0v-4"/>
+            <path d="M17 17l3 3m0 0h-4m4 0v-4"/>
+          </svg>`;
+        case 'shield':
+          return `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="1.8">
+            <polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2"/>
+            <polyline points="12 6 12 18"/>
+          </svg>`;
+        case 'teleport':
+          return `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="1.8">
+            <ellipse cx="12" cy="5" rx="8" ry="2.5"/>
+            <ellipse cx="12" cy="12" rx="6" ry="2"/>
+            <ellipse cx="12" cy="19" rx="8" ry="2.5"/>
+            <line x1="12" y1="2" x2="12" y2="22" stroke-dasharray="2 2"/>
+          </svg>`;
+        case 'scanner':
+          return `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="1.8">
+            <circle cx="12" cy="12" r="9"/>
+            <line x1="12" y1="3" x2="12" y2="21"/>
+            <line x1="3" y1="12" x2="21" y2="12"/>
+            <circle cx="12" cy="12" r="4" stroke-dasharray="2 2"/>
+          </svg>`;
+        case 'blaster':
+          return `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="1.8">
+            <path d="M2 9h12v4H2z"/>
+            <path d="M14 10h5v2h-5z"/>
+            <path d="M19 11h3"/>
+            <path d="M6 13v6h3v-6"/>
+            <line x1="9" y1="13" x2="12" y2="17"/>
+          </svg>`;
+        case 'torpedo':
+          return `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="1.8">
+            <path d="M4 12h14l4-3v6l-4-3"/>
+            <path d="M7 8l-3 4 3 4"/>
+            <line x1="2" y1="12" x2="4" y2="12"/>
+          </svg>`;
+        case 'galactibolt':
+          return `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="1.8">
+            <path d="M14 2l-6 10h5l-3 10 9-12h-5z"/>
+          </svg>`;
+        case 'meds':
+          return `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="1.8">
+            <rect x="4" y="4" width="16" height="16" rx="4"/>
+            <line x1="12" y1="8" x2="12" y2="16"/>
+            <line x1="8" y1="12" x2="16" y2="12"/>
+          </svg>`;
+        case 'ai':
+          return `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="1.8">
+            <rect x="5" y="5" width="14" height="14" rx="2"/>
+            <circle cx="12" cy="12" r="3"/>
+            <line x1="12" y1="2" x2="12" y2="5"/>
+            <line x1="12" y1="19" x2="12" y2="22"/>
+            <line x1="2" y1="12" x2="5" y2="12"/>
+            <line x1="19" y1="12" x2="22" y2="12"/>
+          </svg>`;
+        case 'diplomat':
+          return `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="1.8">
+            <circle cx="12" cy="8" r="4"/>
+            <path d="M5 20c0-3.5 3.5-6 7-6s7 2.5 7 6"/>
+            <line x1="10" y1="8" x2="14" y2="8" stroke-width="2"/>
+          </svg>`;
+        case 'supplies':
+          return `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="1.8">
+            <polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2"/>
+            <polyline points="12 12 21 7"/>
+            <polyline points="12 12 3 7"/>
+            <polyline points="12 12 12 22"/>
+          </svg>`;
+        case 'docs':
+          return `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="1.8">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/>
+            <line x1="8" y1="13" x2="16" y2="13"/>
+            <line x1="8" y1="17" x2="13" y2="17"/>
+          </svg>`;
+        default:
+          return '';
+      }
+    }
+
+    // Dynamic Startopia Monitor Wireframe Artwork
+    function renderStartopiaMonitor() {
+      const svg = document.getElementById('starMonitorSvg');
+      if (!svg) return;
+
+      const mId = currentMission.id;
+      let artwork = '';
+
+      // Grid background & radar sweep
+      const baseGrid = `
+        <defs>
+          <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+            <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#18181B" stroke-width="0.7"/>
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#grid)" />
+        <circle cx="170" cy="80" r="70" fill="none" stroke="#27272A" stroke-width="1" />
+        <circle cx="170" cy="80" r="45" fill="none" stroke="#27272A" stroke-width="1" stroke-dasharray="3 3"/>
+        <line x1="170" y1="10" x2="170" y2="150" stroke="#27272A" stroke-width="1" />
+        <line x1="100" y1="80" x2="240" y2="80" stroke="#27272A" stroke-width="1" />
+        <path d="M170 80 L230 40" stroke="#3F3F46" stroke-width="1.5" stroke-dasharray="2 2"/>
+      `;
+
+      if (mId === 'set_course') {
+        artwork = `
+          <!-- Orbital trajectory & nav reticle -->
+          <circle cx="170" cy="80" r="12" fill="none" stroke="#FFFFFF" stroke-width="1.5"/>
+          <circle cx="170" cy="80" r="4" fill="#FFFFFF"/>
+          <path d="M 80 130 Q 150 40 260 70" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-dasharray="4 3"/>
+          <circle cx="260" cy="70" r="6" fill="none" stroke="#FFFFFF" stroke-width="1.5"/>
+          <text x="210" y="30" fill="#71717A" font-family="monospace" font-size="9">VECTOR 072° NAV</text>
+        `;
+      } else if (mId === 'standard_attack') {
+        artwork = `
+          <!-- Wireframe Pirate Cruiser -->
+          <polygon points="170,40 215,85 195,110 170,95 145,110 125,85" fill="none" stroke="#FFFFFF" stroke-width="1.8"/>
+          <polygon points="170,55 195,85 170,90 145,85" fill="none" stroke="#A1A1AA" stroke-width="1"/>
+          <line x1="170" y1="40" x2="170" y2="90" stroke="#FFFFFF" stroke-width="1.2"/>
+          <!-- Lock-on Brackets -->
+          <path d="M 115 65 L 115 55 L 130 55" fill="none" stroke="#FFFFFF" stroke-width="1.5"/>
+          <path d="M 225 65 L 225 55 L 210 55" fill="none" stroke="#FFFFFF" stroke-width="1.5"/>
+          <path d="M 115 95 L 115 105 L 130 105" fill="none" stroke="#FFFFFF" stroke-width="1.5"/>
+          <path d="M 225 95 L 225 105 L 210 105" fill="none" stroke="#FFFFFF" stroke-width="1.5"/>
+          <text x="135" y="130" fill="#FAFAFA" font-family="monospace" font-size="9" font-weight="bold">[TARGET LOCKED]</text>
+        `;
+      } else if (mId === 'data_run' || mId === 'salvage_run') {
+        artwork = `
+          <!-- Derelict Satellite / Asteroid Cluster -->
+          <rect x="155" y="65" width="30" height="30" fill="none" stroke="#FFFFFF" stroke-width="1.5"/>
+          <line x1="135" y1="80" x2="155" y2="80" stroke="#FFFFFF" stroke-width="2"/>
+          <line x1="185" y1="80" x2="205" y2="80" stroke="#FFFFFF" stroke-width="2"/>
+          <rect x="125" y="70" width="10" height="20" fill="none" stroke="#A1A1AA" stroke-width="1"/>
+          <rect x="205" y="70" width="10" height="20" fill="none" stroke="#A1A1AA" stroke-width="1"/>
+          <!-- Wave rings -->
+          <circle cx="170" cy="80" r="40" fill="none" stroke="#71717A" stroke-width="1" stroke-dasharray="3 3"/>
+          <circle cx="170" cy="80" r="55" fill="none" stroke="#3F3F46" stroke-width="1" stroke-dasharray="4 4"/>
+          <text x="130" y="30" fill="#A1A1AA" font-family="monospace" font-size="9">DERELICT DATA CLUSTER</text>
+        `;
+      } else if (mId === 'bug_hunt') {
+        artwork = `
+          <!-- Xenoid containment grid -->
+          <circle cx="170" cy="75" r="14" fill="none" stroke="#FFFFFF" stroke-width="1.8"/>
+          <circle cx="165" cy="72" r="2" fill="#FFFFFF"/>
+          <circle cx="175" cy="72" r="2" fill="#FFFFFF"/>
+          <path d="M 170 89 L 170 115" stroke="#FFFFFF" stroke-width="2"/>
+          <path d="M 170 95 L 145 80" stroke="#FFFFFF" stroke-width="1.5"/>
+          <path d="M 170 95 L 195 80" stroke="#FFFFFF" stroke-width="1.5"/>
+          <path d="M 170 105 L 140 115" stroke="#FFFFFF" stroke-width="1.5"/>
+          <path d="M 170 105 L 200 115" stroke="#FFFFFF" stroke-width="1.5"/>
+          <rect x="120" y="40" width="100" height="90" fill="none" stroke="#FFFFFF" stroke-width="1" stroke-dasharray="5 3"/>
+          <text x="122" y="145" fill="#FAFAFA" font-family="monospace" font-size="8" font-weight="bold">[BIO-PARASITE DETECTED]</text>
+        `;
+      } else if (mId === 'solar_impact') {
+        artwork = `
+          <!-- Expanding solar corona -->
+          <circle cx="170" cy="80" r="26" fill="none" stroke="#FFFFFF" stroke-width="2.5"/>
+          <circle cx="170" cy="80" r="45" fill="none" stroke="#A1A1AA" stroke-width="1.5" stroke-dasharray="4 2"/>
+          <circle cx="170" cy="80" r="65" fill="none" stroke="#52525B" stroke-width="1" stroke-dasharray="6 3"/>
+          <line x1="170" y1="40" x2="170" y2="15" stroke="#FFFFFF" stroke-width="2"/>
+          <line x1="170" y1="120" x2="170" y2="145" stroke="#FFFFFF" stroke-width="2"/>
+          <line x1="130" y1="80" x2="105" y2="80" stroke="#FFFFFF" stroke-width="2"/>
+          <line x1="210" y1="80" x2="235" y2="80" stroke="#FFFFFF" stroke-width="2"/>
+          <text x="120" y="30" fill="#FFFFFF" font-family="monospace" font-size="9" font-weight="bold">SOLAR FLARE FLUX: MAX</text>
+        `;
+      } else {
+        artwork = `
+          <!-- Obelisk / Temple geometry -->
+          <polygon points="170,25 185,135 155,135" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+          <line x1="170" y1="25" x2="170" y2="135" stroke="#FFFFFF" stroke-width="1"/>
+          <circle cx="170" cy="55" r="5" fill="#FFFFFF"/>
+          <path d="M 130 65 Q 170 35 210 65" fill="none" stroke="#A1A1AA" stroke-width="1.2" stroke-dasharray="3 3"/>
+          <text x="135" y="148" fill="#A1A1AA" font-family="monospace" font-size="9">ALIEN BEACON FREQ</text>
+        `;
+      }
+
+      svg.innerHTML = baseGrid + artwork;
+      document.getElementById('hudMissionCode').innerText = `RADAR // ${currentMission.name.toUpperCase()}`;
+      document.getElementById('hazardAlert').classList.toggle('active', isHazard);
+    }
+
+    function renderBars() {
+      function makeBar(v) {
+        const full = Math.round((v / 100) * 10);
+        return `[${'■'.repeat(full)}${'□'.repeat(10 - full)}] ${v}%`;
+      }
+      document.getElementById('valHull').innerText = makeBar(hull);
+      document.getElementById('valCrew').innerText = makeBar(crew);
+      document.getElementById('valRep').innerText = makeBar(rep);
+    }
+
+    function initStartopia() {
+      // Missions slider
+      const slider = document.getElementById('missionSlider');
+      slider.innerHTML = '';
+      STARTOPIA_MISSIONS.forEach(m => {
+        const pill = document.createElement('div');
+        pill.className = `mission-pill ${m.id === currentMission.id ? 'active' : ''}`;
+        pill.innerHTML = `
+          <div class="mission-pill-title">${m.name}</div>
+          <div class="mission-pill-sub">${m.seq.length} Steps · ${m.reward.split(' ')[0]}</div>
+        `;
+        pill.onclick = () => {
+          currentMission = m;
+          starStepIndex = 0;
+          isHazard = false;
+          missionDone = false;
+          initStartopia();
+          renderStartopiaMonitor();
+          logStar(`Approaching ${m.name}. Standard protocols active.`);
+        };
+        slider.appendChild(pill);
+      });
+
+      // Step dots
+      document.getElementById('stepTrackMissionName').innerText = currentMission.name;
+      const badge = document.getElementById('stepBadge');
+      if (missionDone) {
+        badge.innerText = 'ACCOMPLISHED';
+        badge.className = 'step-badge win';
+      } else {
+        badge.innerText = `STEP ${starStepIndex + 1} OF ${currentMission.seq.length}`;
+        badge.className = 'step-badge';
+      }
+
+      const dotsBox = document.getElementById('stepDotsContainer');
+      dotsBox.innerHTML = '';
+      currentMission.seq.forEach((toolId, i) => {
+        const dot = document.createElement('div');
+        const isPast = i < starStepIndex;
+        const isCur = i === starStepIndex;
+        dot.className = `step-dot ${isPast ? 'past' : ''} ${isCur ? 'current' : ''}`;
+        const toolObj = STARTOPIA_TOOLS.find(t => t.id === toolId);
+        dot.innerText = `${i + 1}. ${toolObj ? toolObj.code : toolId.toUpperCase()}`;
+        dotsBox.appendChild(dot);
+      });
+
+      // 12-Tool Tactical Grid
+      const grid = document.getElementById('starTacticalGrid');
+      grid.innerHTML = '';
+      const expectedToolId = currentMission.seq[starStepIndex];
+
+      STARTOPIA_TOOLS.forEach(tool => {
+        const isRec = !missionDone && tool.id === expectedToolId;
+        const btn = document.createElement('div');
+        btn.className = `tactical-btn ${isRec ? 'recommended' : ''}`;
+        btn.innerHTML = `
+          ${getStartopiaIconSvg(tool.id, isRec ? '#000000' : '#FFFFFF')}
+          <span class="tool-code">[${tool.code}]</span>
+          <span class="tool-name">${tool.name}</span>
+          <span class="tool-cat">${tool.cat}</span>
+        `;
+        btn.onclick = () => executeStartopiaTool(tool);
+        grid.appendChild(btn);
+      });
+
+      renderBars();
+    }
+
+    function executeStartopiaTool(tool) {
+      if (missionDone) return;
+      const expectedId = currentMission.seq[starStepIndex];
+
+      // Recovery tools
+      if (tool.id === 'galactibolt' && tool.id !== expectedId) {
+        hull = Math.min(100, hull + 25);
+        renderBars();
+        logStar('[REPAIR] Galactibolt (BLT) re-routed circuit breakers. Hull +25%.');
+        return;
+      }
+      if (tool.id === 'meds' && tool.id !== expectedId) {
+        crew = Math.min(100, crew + 25);
+        renderBars();
+        logStar('[MEDICAL] Space Meds (MED) deployed stasis injector. Crew +25%.');
+        return;
+      }
+      if (tool.id === 'supplies' && tool.id !== expectedId) {
+        rep = Math.min(100, rep + 20);
+        renderBars();
+        logStar('[LOGISTICS] Star Supplies (SUP) distributed emergency rations. Rep +20%.');
+        return;
+      }
+
+      if (tool.id === expectedId) {
+        isHazard = false;
+        starStepIndex++;
+        if (starStepIndex >= currentMission.seq.length) {
+          missionDone = true;
+          rep = Math.min(100, rep + 25);
+          logStar(`[VICTORY] Mission "${currentMission.name}" accomplished! ${currentMission.reward}`);
+        } else {
+          logStar(`Step ${starStepIndex}: Deployed ${tool.name} (${tool.code}). Target confirmed.`);
+        }
+      } else {
+        isHazard = true;
+        hull = Math.max(0, hull - 25);
+        crew = Math.max(0, crew - 20);
+        rep = Math.max(0, rep - 15);
+        logStar(`[HAZARD] Invalid tool! ${tool.name} backfired! (-25% Hull). Use BLT or MED to recover!`);
+      }
+
+      initStartopia();
+      renderStartopiaMonitor();
+    }
+
+    function resetStartopia() {
+      hull = 100; crew = 100; rep = 100;
+      starStepIndex = 0;
+      isHazard = false;
+      missionDone = false;
+      initStartopia();
+      renderStartopiaMonitor();
+      logStar('Bridge reset. Calibrated for new mission.');
+    }
+
+    function logStar(msg) {
+      const log = document.getElementById('starTelemetryLog');
+      const div = document.createElement('div');
+      div.className = 'log-line';
+      div.innerText = '> ' + msg;
+      log.insertBefore(div, log.firstChild);
+      while (log.children.length > 5) log.removeChild(log.lastChild);
+    }
+
+    // ==========================================
+    // 2. SURGERY DATA & STATE MACHINE
+    // ==========================================
+    const SURGERY_TOOLS = [
+      { id: 'sponge', name: 'Sponge', desc: 'Absorb blood' },
+      { id: 'scalpel', name: 'Scalpel', desc: 'Incisions' },
+      { id: 'stitches', name: 'Stitches', desc: 'Close cut' },
+      { id: 'antibiotics', name: 'Antibiotics', desc: 'Drop temp' },
+      { id: 'antiseptic', name: 'Antiseptic', desc: 'Sanitize' },
+      { id: 'anesthetic', name: 'Anesthetic', desc: 'Put to sleep' },
+      { id: 'labkit', name: 'Lab Kit', desc: 'Pathology' },
+      { id: 'ultrasound', name: 'Ultrasound', desc: 'Scan bones' },
+      { id: 'pins', name: 'Pins', desc: 'Fix shattered' },
+      { id: 'splint', name: 'Splint', desc: 'Fix broken' },
+      { id: 'transfusion', name: 'Transfusion', desc: 'Pulse restore' },
+      { id: 'defibrillator', name: 'Defibrillator', desc: 'Shock arrest' },
+      { id: 'clamp', name: 'Clamp', desc: 'Stop bleeding' },
+    ];
+
+    const SURGERY_MALADIES = [
+      { id: 'broken_everything', name: 'Broken Everything', diff: 'Hard · 5 Bones', vitals: { shattered: 2, broken: 3, temp: 98.6 } },
+      { id: 'lupus', name: 'Lupus', diff: 'Expert · Hidden Strain', vitals: { shattered: 1, broken: 0, temp: 101.2 } },
+      { id: 'chaos_infection', name: 'Chaos Infection', diff: 'Critical · High Fever', vitals: { shattered: 0, broken: 0, temp: 106.8 } },
+      { id: 'appendicitis', name: 'Appendicitis', diff: 'Standard · Organ Cut', vitals: { shattered: 0, broken: 0, temp: 99.4 } },
+      { id: 'nose_job', name: 'Nose Job', diff: 'Beginner · Fast Fix', vitals: { shattered: 0, broken: 1, temp: 98.6 } },
+    ];
+
+    let currentMalady = SURGERY_MALADIES[0];
+    let surgVitals = {
+      temp: 98.6,
+      incisions: 0,
+      bleeding: 0,
+      shattered: 2,
+      broken: 3,
+      status: 'Awake',
+      anestheticTurns: 0,
+      sanitation: 'Clean',
+      hardToSee: false,
+      labKitDone: true,
+      ultrasoundDone: false,
+      heartStopped: false,
+    };
+    let surgTurns = 1;
+    let surgDone = false;
+
+    // SVG Icons for Surgery Tools
+    function getSurgeryIconSvg(id, color = '#FFFFFF') {
+      switch (id) {
+        case 'sponge':
+          return `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="1.8">
+            <rect x="4" y="4" width="16" height="16" rx="3"/>
+            <circle cx="8" cy="8" r="1" fill="${color}"/>
+            <circle cx="16" cy="8" r="1" fill="${color}"/>
+            <circle cx="12" cy="12" r="1" fill="${color}"/>
+            <circle cx="8" cy="16" r="1" fill="${color}"/>
+            <circle cx="16" cy="16" r="1" fill="${color}"/>
+          </svg>`;
+        case 'scalpel':
+          return `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="1.8">
+            <path d="M19 3l2 2-10 10-4-1 1-4L19 3z"/>
+            <line x1="3" y1="21" x2="8" y2="16"/>
+          </svg>`;
+        case 'stitches':
+          return `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="1.8">
+            <path d="M4 12c4-8 12-8 16 0"/>
+            <line x1="8" y1="9" x2="10" y2="15"/>
+            <line x1="14" y1="9" x2="16" y2="15"/>
+          </svg>`;
+        case 'antibiotics':
+          return `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="1.8">
+            <rect x="5" y="9" width="14" height="6" rx="3" transform="rotate(-45 12 12)"/>
+            <line x1="9" y1="9" x2="15" y2="15"/>
+          </svg>`;
+        case 'antiseptic':
+          return `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="1.8">
+            <rect x="6" y="9" width="12" height="13" rx="2"/>
+            <path d="M9 9V5h6v4"/>
+            <path d="M7 5h10"/>
+          </svg>`;
+        case 'anesthetic':
+          return `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="1.8">
+            <path d="M6 14c0 4 3 7 6 7s6-3 6-7V9H6v5z"/>
+            <line x1="4" y1="9" x2="20" y2="9"/>
+            <circle cx="12" cy="14" r="2"/>
+          </svg>`;
+        case 'labkit':
+          return `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="1.8">
+            <circle cx="12" cy="6" r="3"/>
+            <path d="M12 9v7m-4 5h8"/>
+            <circle cx="12" cy="16" r="2"/>
+          </svg>`;
+        case 'ultrasound':
+          return `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="1.8">
+            <rect x="4" y="6" width="6" height="12" rx="2"/>
+            <path d="M13 8a4 4 0 0 1 0 8"/>
+            <path d="M17 5a8 8 0 0 1 0 14"/>
+          </svg>`;
+        case 'pins':
+          return `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="1.8">
+            <line x1="5" y1="5" x2="19" y2="19"/>
+            <circle cx="5" cy="5" r="2.5" fill="${color}"/>
+            <circle cx="19" cy="19" r="2.5" fill="${color}"/>
+          </svg>`;
+        case 'splint':
+          return `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="1.8">
+            <line x1="7" y1="3" x2="7" y2="21" stroke-width="2"/>
+            <line x1="17" y1="3" x2="17" y2="21" stroke-width="2"/>
+            <line x1="7" y1="7" x2="17" y2="7"/>
+            <line x1="7" y1="12" x2="17" y2="12"/>
+            <line x1="7" y1="17" x2="17" y2="17"/>
+          </svg>`;
+        case 'transfusion':
+          return `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="1.8">
+            <path d="M7 6h10v14a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V6z"/>
+            <line x1="12" y1="2" x2="12" y2="6"/>
+            <line x1="12" y1="10" x2="12" y2="14"/>
+            <line x1="10" y1="12" x2="14" y2="12"/>
+          </svg>`;
+        case 'defibrillator':
+          return `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="1.8">
+            <rect x="3" y="7" width="8" height="12" rx="1"/>
+            <rect x="13" y="7" width="8" height="12" rx="1"/>
+            <path d="M12 2l-2 5h4l-2 5"/>
+          </svg>`;
+        case 'clamp':
+          return `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="1.8">
+            <circle cx="7" cy="18" r="2.5"/>
+            <circle cx="17" cy="18" r="2.5"/>
+            <line x1="8.5" y1="16" x2="15.5" y2="8"/>
+            <line x1="15.5" y1="16" x2="8.5" y2="8"/>
+            <line x1="8" y1="8" x2="16" y2="8"/>
+          </svg>`;
+        default:
+          return '';
+      }
+    }
+
+    // Dynamic Surgery Assistant Advice
+    function getAssistantAdvice() {
+      if (surgVitals.heartStopped) {
+        return { tool: 'Defibrillator', reason: 'PATIENT IN CARDIAC ARREST! Shock immediately to restore heart rhythm.' };
+      }
+      if (surgVitals.hardToSee || surgVitals.bleeding >= 3) {
+        return { tool: 'Sponge', reason: 'It is becoming hard to see! Absorb blood pool before performing any work.' };
+      }
+      if (surgVitals.bleeding > 0 && surgVitals.incisions > 0) {
+        return { tool: 'Clamp', reason: 'Arterial bleeding detected on incision site. Clamp to stop continuous blood loss.' };
+      }
+      if (surgVitals.status === 'Awake') {
+        return { tool: 'Anesthetic', reason: 'Patient is awake! Cutting an awake patient causes panic and heavy bleeding.' };
+      }
+      if (surgVitals.sanitation === 'Unsanitary') {
+        return { tool: 'Antiseptic', reason: 'Operating field is contaminated. Disinfect site to avoid septic shock.' };
+      }
+      if (!surgVitals.ultrasoundDone) {
+        return { tool: 'Ultrasound', reason: 'Use Ultrasound to visualize internal anatomy and bone fracture lines.' };
+      }
+      if (!surgVitals.labKitDone) {
+        return { tool: 'Lab Kit', reason: 'Run pathology diagnostics to identify hidden malady strains.' };
+      }
+      if (surgVitals.temp >= 100.5) {
+        return { tool: 'Antibiotics', reason: 'Patient has high fever! Administer antibiotics to suppress bacterial progression.' };
+      }
+      if (surgVitals.incisions === 0 && (surgVitals.shattered > 0)) {
+        return { tool: 'Scalpel', reason: 'Patient is sanitized and asleep. Make precision incision to access damaged bones.' };
+      }
+      if (surgVitals.shattered > 0 && surgVitals.incisions > 0) {
+        return { tool: 'Pins', reason: 'Insert titanium Surgical Pins to convert Shattered bones into Broken bones.' };
+      }
+      if (surgVitals.incisions > 0 && surgVitals.shattered === 0) {
+        return { tool: 'Stitches', reason: 'Internal repairs complete. Close incisions before applying exterior splints.' };
+      }
+      if (surgVitals.broken > 0 && surgVitals.incisions === 0) {
+        return { tool: 'Splint', reason: 'Apply exterior orthopedic Splints to immobilize and heal remaining Broken bones.' };
+      }
+      if (surgVitals.incisions > 0) {
+        return { tool: 'Stitches', reason: 'Close remaining incisions.' };
+      }
+      return { tool: 'Antibiotics', reason: 'Administer final stabilization dose.' };
+    }
+
+    // Dynamic Patient ECG & Torso X-Ray Monitor
+    function renderSurgeryMonitor() {
+      const svg = document.getElementById('surgMonitorSvg');
+      if (!svg) return;
+
+      const v = surgVitals;
+
+      // ECG Waveform path
+      let ecgPath = 'M 10 35 L 40 35 L 45 20 L 50 48 L 55 10 L 60 42 L 65 35 L 100 35';
+      if (v.heartStopped) {
+        ecgPath = 'M 10 35 L 100 35'; // Flatline
+      } else if (v.bleeding >= 3) {
+        ecgPath = 'M 10 35 L 45 35 L 50 28 L 55 40 L 60 30 L 65 35 L 100 35'; // Weak
+      }
+
+      // Incision depth lines on chest
+      let incisionLines = '';
+      for (let i = 0; i < v.incisions; i++) {
+        incisionLines += `<line x1="205" y1="${80 + i * 8}" x2="235" y2="${80 + i * 8}" stroke="#FFFFFF" stroke-width="2" />`;
+      }
+
+      // Bone overlays (Ribs / Arm)
+      let bones = `
+        <ellipse cx="220" cy="95" rx="30" ry="40" fill="none" stroke="#27272A" stroke-width="1.5" />
+        <line x1="200" y1="80" x2="240" y2="80" stroke="#3F3F46" stroke-width="1" />
+        <line x1="195" y1="95" x2="245" y2="95" stroke="#3F3F46" stroke-width="1" />
+        <line x1="200" y1="110" x2="240" y2="110" stroke="#3F3F46" stroke-width="1" />
+      `;
+
+      if (v.shattered > 0) {
+        bones += `
+          <!-- Shattered Bone Fragment Graphic -->
+          <polygon points="175,80 185,75 190,88 180,92" fill="none" stroke="#FFFFFF" stroke-width="1.5"/>
+          <line x1="178" y1="80" x2="187" y2="87" stroke="#FFFFFF" stroke-width="1.2" stroke-dasharray="2 2"/>
+        `;
+      }
+      if (v.broken > 0) {
+        bones += `
+          <!-- Broken Bone Cracked Graphic -->
+          <path d="M 250 80 L 255 92 L 248 100 L 252 115" fill="none" stroke="#FFFFFF" stroke-width="1.8"/>
+        `;
+      }
+
+      // Hard to see splatter
+      let bloodSplatter = '';
+      if (v.hardToSee) {
+        bloodSplatter = `
+          <rect width="100%" height="100%" fill="#000000" opacity="0.6"/>
+          <circle cx="80" cy="90" r="25" fill="#27272A" opacity="0.8"/>
+          <circle cx="210" cy="110" r="35" fill="#27272A" opacity="0.9"/>
+          <text x="75" y="100" fill="#FFFFFF" font-family="monospace" font-size="11" font-weight="bold">[HARD TO SEE — SPONGE NOW]</text>
+        `;
+      }
+
+      svg.innerHTML = `
+        <rect width="100%" height="100%" fill="#09090B"/>
+        <!-- ECG Box -->
+        <rect x="10" y="15" width="120" height="42" fill="#000000" stroke="#27272A" rx="4"/>
+        <path d="${ecgPath}" fill="none" stroke="#FFFFFF" stroke-width="1.8"/>
+        <text x="18" y="50" fill="${v.heartStopped ? '#FFFFFF' : '#71717A'}" font-family="monospace" font-size="8">${v.heartStopped ? 'FLATLINE' : '72 BPM'}</text>
+
+        <!-- Torso Wireframe -->
+        <circle cx="220" cy="45" r="14" fill="none" stroke="#FFFFFF" stroke-width="1.5"/>
+        <path d="M 190 65 Q 220 58 250 65 L 255 145 Q 220 155 185 145 Z" fill="none" stroke="#FFFFFF" stroke-width="1.8"/>
+        
+        ${bones}
+        ${incisionLines}
+        ${bloodSplatter}
+
+        <text x="18" y="170" fill="#71717A" font-family="monospace" font-size="9">INCISIONS: ${v.incisions}/5 · BONES: ${v.shattered} SHAT / ${v.broken} BRK</text>
+      `;
+
+      // Update Vitals Readout Strip
+      document.getElementById('vitStatus').innerText = v.status.toUpperCase();
+      document.getElementById('vitTemp').innerText = v.temp.toFixed(1) + '°F';
+      document.getElementById('vitSan').innerText = v.sanitation.toUpperCase();
+      document.getElementById('vitBleed').innerText = 'LVL ' + v.bleeding;
+      document.getElementById('hudSurgTag').innerText = v.heartStopped ? 'CRITICAL: CARDIAC ARREST' : `ECG: ${v.status.toUpperCase()} · ${v.temp.toFixed(1)}°F`;
+
+      // Update Assistant
+      const advice = getAssistantAdvice();
+      document.getElementById('saNextTool').innerText = advice.tool.toUpperCase();
+      document.getElementById('saNextReason').innerText = advice.reason;
+    }
+
+    function initSurgery() {
+      // Malady slider
+      const slider = document.getElementById('maladySlider');
+      slider.innerHTML = '';
+      SURGERY_MALADIES.forEach(m => {
+        const pill = document.createElement('div');
+        pill.className = `mission-pill ${m.id === currentMalady.id ? 'active' : ''}`;
+        pill.innerHTML = `
+          <div class="mission-pill-title">${m.name}</div>
+          <div class="mission-pill-sub">${m.diff}</div>
+        `;
+        pill.onclick = () => {
+          currentMalady = m;
+          resetSurgery();
+        };
+        slider.appendChild(pill);
+      });
+
+      // 13 Surgery Tools Grid
+      const grid = document.getElementById('surgeryToolGrid');
+      grid.innerHTML = '';
+      const advice = getAssistantAdvice();
+
+      SURGERY_TOOLS.forEach(tool => {
+        const isOpt = !surgDone && tool.name === advice.tool;
+        const isDis = surgVitals.hardToSee && tool.id !== 'sponge';
+
+        const btn = document.createElement('div');
+        btn.className = `surgery-tool-btn ${isOpt ? 'optimal' : ''} ${isDis ? 'disabled' : ''}`;
+        btn.innerHTML = `
+          ${getSurgeryIconSvg(tool.id, isOpt ? '#000000' : isDis ? '#52525B' : '#FFFFFF')}
+          <span class="st-name">${tool.name}</span>
+          <span class="st-desc">${tool.desc}</span>
+        `;
+        btn.onclick = () => executeSurgeryTool(tool.id);
+        grid.appendChild(btn);
+      });
+
+      renderSurgeryMonitor();
+    }
+
+    function executeSurgeryTool(id) {
+      if (surgDone) return;
+
+      if (surgVitals.hardToSee && id !== 'sponge') {
+        logSurg('[BLOCKED] It is becoming hard to see! You must Sponge first!');
+        return;
+      }
+
+      surgTurns++;
+
+      // Anesthesia countdown
+      if (surgVitals.anestheticTurns > 0) {
+        surgVitals.anestheticTurns--;
+        if (surgVitals.anestheticTurns === 1) surgVitals.status = 'Coming to';
+        if (surgVitals.anestheticTurns === 0) surgVitals.status = 'Awake';
+      }
+
+      switch (id) {
+        case 'sponge':
+          surgVitals.bleeding = Math.max(0, surgVitals.bleeding - 1);
+          surgVitals.hardToSee = false;
+          logSurg(`Turn ${surgTurns}: Sponged surgical site. Bleeding reduced.`);
+          break;
+
+        case 'scalpel':
+          if (surgVitals.status === 'Awake') {
+            surgVitals.bleeding += 2;
+            surgVitals.sanitation = 'Unsanitary';
+            logSurg('[MALPRACTICE] You cut an AWAKE patient! Panic & heavy bleeding!');
+          } else {
+            surgVitals.incisions = Math.min(5, surgVitals.incisions + 1);
+            surgVitals.bleeding += 1;
+            logSurg(`Turn ${surgTurns}: Scalpel incision made (Depth: ${surgVitals.incisions}).`);
+          }
+          break;
+
+        case 'anesthetic':
+          surgVitals.status = 'Unconscious';
+          surgVitals.anestheticTurns = 5;
+          logSurg(`Turn ${surgTurns}: Anesthetic administered. Patient asleep for 5 turns.`);
+          break;
+
+        case 'antiseptic':
+          surgVitals.sanitation = 'Clean';
+          logSurg(`Turn ${surgTurns}: Antiseptic applied. Operating field sanitized.`);
+          break;
+
+        case 'clamp':
+          surgVitals.bleeding = 0;
+          logSurg(`Turn ${surgTurns}: Clamped arterial bleeders.`);
+          break;
+
+        case 'ultrasound':
+          surgVitals.ultrasoundDone = true;
+          logSurg(`Turn ${surgTurns}: Ultrasound scan identified bone alignment.`);
+          break;
+
+        case 'labkit':
+          surgVitals.labKitDone = true;
+          logSurg(`Turn ${surgTurns}: Lab Kit analysis complete.`);
+          break;
+
+        case 'pins':
+          if (surgVitals.incisions === 0) {
+            logSurg('[ERROR] Cannot insert Pins without an incision!');
+            return;
+          }
+          if (surgVitals.shattered > 0) {
+            surgVitals.shattered--;
+            surgVitals.broken++;
+            logSurg(`Turn ${surgTurns}: Pins inserted. Converted 1 Shattered -> Broken.`);
+          } else {
+            logSurg(`Turn ${surgTurns}: No shattered bones remaining.`);
+          }
+          break;
+
+        case 'splint':
+          if (surgVitals.incisions > 0) {
+            logSurg('[WARNING] Close incisions with Stitches before applying exterior Splints!');
+            return;
+          }
+          if (surgVitals.broken > 0) {
+            surgVitals.broken--;
+            logSurg(`Turn ${surgTurns}: Splint applied. 1 Broken bone healed!`);
+          } else {
+            logSurg(`Turn ${surgTurns}: No broken bones require splinting.`);
+          }
+          break;
+
+        case 'stitches':
+          if (surgVitals.incisions > 0) {
+            surgVitals.incisions--;
+            logSurg(`Turn ${surgTurns}: Stitched incision. (${surgVitals.incisions} open incisions left).`);
+          } else {
+            logSurg(`Turn ${surgTurns}: No open cuts to stitch.`);
+          }
+          break;
+
+        case 'antibiotics':
+          const drop = surgVitals.labKitDone ? 2.0 : 0.6;
+          surgVitals.temp = Math.max(98.6, +(surgVitals.temp - drop).toFixed(1));
+          logSurg(`Turn ${surgTurns}: Antibiotics administered. Temp reduced by ${drop}°F.`);
+          break;
+
+        case 'defibrillator':
+          surgVitals.heartStopped = false;
+          logSurg(`Turn ${surgTurns}: ⚡ SHOCKED! Restored cardiac rhythm.`);
+          break;
+
+        case 'transfusion':
+          surgVitals.bleeding = 0;
+          logSurg(`Turn ${surgTurns}: Transfusion infused blood volume.`);
+          break;
+      }
+
+      // Check random bleeding accumulation
+      if (surgVitals.bleeding >= 2 && Math.random() > 0.4) {
+        surgVitals.hardToSee = true;
+      }
+
+      // Check win condition
+      if (
+        surgVitals.incisions === 0 &&
+        surgVitals.shattered === 0 &&
+        surgVitals.broken === 0 &&
+        surgVitals.temp < 100 &&
+        !surgVitals.heartStopped
+      ) {
+        surgDone = true;
+        logSurg('[OPERATION SUCCESSFUL] All bones healed & vitals stabilized! Surgery skill +1');
+      }
+
+      initSurgery();
+    }
+
+    function resetSurgery() {
+      surgVitals = {
+        temp: currentMalady.vitals.temp,
+        incisions: 0,
+        bleeding: 0,
+        shattered: currentMalady.vitals.shattered,
+        broken: currentMalady.vitals.broken,
+        status: 'Awake',
+        anestheticTurns: 0,
+        sanitation: 'Clean',
+        hardToSee: false,
+        labKitDone: currentMalady.id !== 'lupus',
+        ultrasoundDone: false,
+        heartStopped: false,
+      };
+      surgTurns = 1;
+      surgDone = false;
+      initSurgery();
+      logSurg(`Admitted patient with ${currentMalady.name}. Prepare OR tray.`);
+    }
+
+    function logSurg(msg) {
+      const log = document.getElementById('surgLog');
+      const div = document.createElement('div');
+      div.className = 'log-line';
+      div.innerText = '> ' + msg;
+      log.insertBefore(div, log.firstChild);
+      while (log.children.length > 5) log.removeChild(log.lastChild);
+    }
+
+    // Auto-detect tab query param
+    window.addEventListener('DOMContentLoaded', () => {
+      const params = new URLSearchParams(window.location.search);
+      const tabParam = params.get('tab');
+      if (tabParam) {
+        switchPhoneTab(tabParam);
+      } else {
+        switchPhoneTab('sim');
+      }
+      initStartopia();
+      initSurgery();
+      renderStartopiaMonitor();
+      renderSurgeryMonitor();
+    });
+  </script>
+</body>
+</html>
