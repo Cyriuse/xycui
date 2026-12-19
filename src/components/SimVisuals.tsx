@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, StyleSheet, Platform } from 'react-native';
+import { View, StyleSheet } from 'react-native';
 import Svg, {
   Path,
   Rect,
@@ -8,9 +8,6 @@ import Svg, {
   Polyline,
   Polygon,
   G,
-  Defs,
-  LinearGradient,
-  Stop,
 } from 'react-native-svg';
 import { COLORS } from '../constants/theme';
 import { PatientVitals } from '../types';
@@ -35,20 +32,20 @@ export function StartopiaEncounterMonitor({
     <View style={styles.monitorContainer}>
       <Svg width="100%" height={160} viewBox="0 0 320 160">
         {/* Background CRT Scanlines & Grid */}
-        <Rect x="0" y="0" width="320" height="160" fill="#09090B" rx="8" />
+        <Rect x="0" y="0" width="320" height="160" fill={COLORS.cardInner} rx="8" />
         
         {/* Radar Circular Grids */}
-        <Circle cx="160" cy="80" r="70" stroke="#18181B" strokeWidth="1" strokeDasharray="4,4" fill="none" />
-        <Circle cx="160" cy="80" r="45" stroke="#27272A" strokeWidth="1" fill="none" />
-        <Circle cx="160" cy="80" r="20" stroke="#18181B" strokeWidth="1" fill="none" />
-        <Line x1="160" y1="5" x2="160" y2="155" stroke="#18181B" strokeWidth="1" />
-        <Line x1="10" y1="80" x2="310" y2="80" stroke="#18181B" strokeWidth="1" />
+        <Circle cx="160" cy="80" r="70" stroke={COLORS.slotBorder} strokeWidth="1" strokeDasharray="4,4" fill="none" />
+        <Circle cx="160" cy="80" r="45" stroke={COLORS.border} strokeWidth="1" fill="none" />
+        <Circle cx="160" cy="80" r="20" stroke={COLORS.slotBorder} strokeWidth="1" fill="none" />
+        <Line x1="160" y1="5" x2="160" y2="155" stroke={COLORS.slotBorder} strokeWidth="1" />
+        <Line x1="10" y1="80" x2="310" y2="80" stroke={COLORS.slotBorder} strokeWidth="1" />
 
         {/* Outer Corner Frame Brackets */}
-        <Path d="M 8 20 L 8 8 L 20 8" stroke="#52525B" strokeWidth="2" fill="none" />
-        <Path d="M 300 8 L 312 8 L 312 20" stroke="#52525B" strokeWidth="2" fill="none" />
-        <Path d="M 8 140 L 8 152 L 20 152" stroke="#52525B" strokeWidth="2" fill="none" />
-        <Path d="M 300 152 L 312 152 L 312 140" stroke="#52525B" strokeWidth="2" fill="none" />
+        <Path d="M 8 20 L 8 8 L 20 8" stroke={COLORS.gold} strokeWidth="2" fill="none" />
+        <Path d="M 300 8 L 312 8 L 312 20" stroke={COLORS.gold} strokeWidth="2" fill="none" />
+        <Path d="M 8 140 L 8 152 L 20 152" stroke={COLORS.gold} strokeWidth="2" fill="none" />
+        <Path d="M 300 152 L 312 152 L 312 140" stroke={COLORS.gold} strokeWidth="2" fill="none" />
 
         {/* Dynamic Vector Encounter Artwork by Mission Type */}
         {missionId === 'set_course' && (
@@ -200,7 +197,7 @@ export function StartopiaEncounterMonitor({
 export function StartopiaToolIcon({
   toolId,
   size = 20,
-  color = '#FAFAFA',
+  color = COLORS.gold,
 }: {
   toolId: string;
   size?: number;
@@ -363,16 +360,16 @@ export function SurgeryMedicalMonitor({
     <View style={styles.monitorContainer}>
       <Svg width="100%" height={170} viewBox="0 0 320 170">
         {/* Dark Medical Terminal Background */}
-        <Rect x="0" y="0" width="320" height="170" fill="#09090B" rx="8" />
+        <Rect x="0" y="0" width="320" height="170" fill={COLORS.cardInner} rx="8" />
 
         {/* ECG Grid Pattern */}
-        <Line x1="10" y1="20" x2="310" y2="20" stroke="#18181B" strokeWidth="1" />
-        <Line x1="10" y1="40" x2="310" y2="40" stroke="#18181B" strokeWidth="1" />
-        <Line x1="10" y1="60" x2="310" y2="60" stroke="#18181B" strokeWidth="1" />
-        <Line x1="70" y1="5" x2="70" y2="75" stroke="#18181B" strokeWidth="1" />
-        <Line x1="130" y1="5" x2="130" y2="75" stroke="#18181B" strokeWidth="1" />
-        <Line x1="190" y1="5" x2="190" y2="75" stroke="#18181B" strokeWidth="1" />
-        <Line x1="250" y1="5" x2="250" y2="75" stroke="#18181B" strokeWidth="1" />
+        <Line x1="10" y1="20" x2="310" y2="20" stroke={COLORS.slotBorder} strokeWidth="1" />
+        <Line x1="10" y1="40" x2="310" y2="40" stroke={COLORS.slotBorder} strokeWidth="1" />
+        <Line x1="10" y1="60" x2="310" y2="60" stroke={COLORS.slotBorder} strokeWidth="1" />
+        <Line x1="70" y1="5" x2="70" y2="75" stroke={COLORS.slotBorder} strokeWidth="1" />
+        <Line x1="130" y1="5" x2="130" y2="75" stroke={COLORS.slotBorder} strokeWidth="1" />
+        <Line x1="190" y1="5" x2="190" y2="75" stroke={COLORS.slotBorder} strokeWidth="1" />
+        <Line x1="250" y1="5" x2="250" y2="75" stroke={COLORS.slotBorder} strokeWidth="1" />
 
         {/* ECG Waveform Path */}
         {isHeartStopped ? (
@@ -380,18 +377,18 @@ export function SurgeryMedicalMonitor({
           <G>
             <Path
               d="M 10 40 L 90 40 Q 95 38 100 40 L 170 40 Q 175 42 180 40 L 310 40"
-              stroke="#FFFFFF"
+              stroke={COLORS.danger}
               strokeWidth="2"
               fill="none"
             />
             {/* Flashing Alert Badge */}
-            <Rect x="180" y="10" width="130" height="20" fill="#FFFFFF" rx="4" />
+            <Rect x="180" y="10" width="130" height="20" fill={COLORS.danger} rx="4" />
           </G>
         ) : vitals.pulse === 'Extremely Rapid' || vitals.pulse === 'Rapid' ? (
           // Tachycardia Spikes
           <Path
             d="M 10 40 L 30 40 L 35 34 L 40 46 L 45 15 L 50 55 L 55 40 L 70 40 L 85 40 L 90 34 L 95 46 L 100 15 L 105 55 L 110 40 L 125 40 L 140 40 L 145 34 L 150 46 L 155 15 L 160 55 L 165 40 L 180 40 L 195 40 L 200 34 L 205 46 L 210 15 L 215 55 L 220 40 L 240 40 L 255 40 L 260 34 L 265 46 L 270 15 L 275 55 L 280 40 L 310 40"
-            stroke="#FAFAFA"
+            stroke={COLORS.goldActive}
             strokeWidth="2"
             fill="none"
           />
@@ -399,51 +396,51 @@ export function SurgeryMedicalMonitor({
           // Normal Clean P-Q-R-S-T rhythm
           <Path
             d="M 10 40 L 45 40 L 52 35 L 58 45 L 65 12 L 72 60 L 78 40 L 88 36 L 98 40 L 140 40 L 147 35 L 153 45 L 160 12 L 167 60 L 173 40 L 183 36 L 193 40 L 235 40 L 242 35 L 248 45 L 255 12 L 262 60 L 268 40 L 278 36 L 288 40 L 310 40"
-            stroke="#FAFAFA"
+            stroke={COLORS.accentGreen}
             strokeWidth="2"
             fill="none"
           />
         )}
 
         {/* Divider */}
-        <Line x1="10" y1="75" x2="310" y2="75" stroke="#27272A" strokeWidth="1" />
+        <Line x1="10" y1="75" x2="310" y2="75" stroke={COLORS.slotBorder} strokeWidth="1" />
 
         {/* Patient Anatomy Diagram (Torso & Ribcage Wireframe) */}
         <G transform="translate(40, 80)">
           {/* Torso Outline */}
           <Path
             d="M 20 5 C 40 0 80 0 100 5 C 110 20 105 50 95 75 C 80 80 40 80 25 75 C 15 50 10 20 20 5 Z"
-            stroke="#52525B"
+            stroke={COLORS.borderStrong}
             strokeWidth="1.5"
-            fill="#121215"
+            fill={COLORS.card}
           />
           {/* Neck */}
-          <Path d="M 48 5 L 48 0 L 72 0 L 72 5" stroke="#52525B" strokeWidth="1.5" fill="none" />
+          <Path d="M 48 5 L 48 0 L 72 0 L 72 5" stroke={COLORS.borderStrong} strokeWidth="1.5" fill="none" />
           
           {/* Ribs (Left & Right) */}
-          <Path d="M 35 22 Q 60 26 58 36" stroke="#A1A1AA" strokeWidth="1.5" fill="none" />
-          <Path d="M 85 22 Q 60 26 62 36" stroke="#A1A1AA" strokeWidth="1.5" fill="none" />
-          <Path d="M 32 34 Q 60 38 58 48" stroke="#A1A1AA" strokeWidth="1.5" fill="none" />
-          <Path d="M 88 34 Q 60 38 62 48" stroke="#A1A1AA" strokeWidth="1.5" fill="none" />
-          <Path d="M 30 46 Q 60 50 58 60" stroke="#A1A1AA" strokeWidth="1.5" fill="none" />
-          <Path d="M 90 46 Q 60 50 62 60" stroke="#A1A1AA" strokeWidth="1.5" fill="none" />
+          <Path d="M 35 22 Q 60 26 58 36" stroke={COLORS.border} strokeWidth="1.5" fill="none" />
+          <Path d="M 85 22 Q 60 26 62 36" stroke={COLORS.border} strokeWidth="1.5" fill="none" />
+          <Path d="M 32 34 Q 60 38 58 48" stroke={COLORS.border} strokeWidth="1.5" fill="none" />
+          <Path d="M 88 34 Q 60 38 62 48" stroke={COLORS.border} strokeWidth="1.5" fill="none" />
+          <Path d="M 30 46 Q 60 50 58 60" stroke={COLORS.border} strokeWidth="1.5" fill="none" />
+          <Path d="M 90 46 Q 60 50 62 60" stroke={COLORS.border} strokeWidth="1.5" fill="none" />
 
           {/* Bone Indicators */}
           {vitals.shatteredBones > 0 ? (
             // Shattered bone fragments
             <G>
-              <Polygon points="75,40 82,36 86,44 78,48" stroke="#FFFFFF" strokeWidth="1.5" fill="#FFFFFF" />
-              <Polygon points="88,46 95,42 98,52 90,54" stroke="#FFFFFF" strokeWidth="1.5" fill="#FFFFFF" />
-              <Polygon points="80,52 86,50 84,60 77,58" stroke="#FFFFFF" strokeWidth="1.5" fill="#FFFFFF" />
+              <Polygon points="75,40 82,36 86,44 78,48" stroke={COLORS.gold} strokeWidth="1.5" fill={COLORS.gold} />
+              <Polygon points="88,46 95,42 98,52 90,54" stroke={COLORS.gold} strokeWidth="1.5" fill={COLORS.gold} />
+              <Polygon points="80,52 86,50 84,60 77,58" stroke={COLORS.gold} strokeWidth="1.5" fill={COLORS.gold} />
             </G>
           ) : vitals.brokenBones > 0 ? (
             // Broken jagged fracture line
             <G>
-              <Polyline points="74,38 82,45 76,52 86,58" stroke="#FFFFFF" strokeWidth="2.5" fill="none" />
+              <Polyline points="74,38 82,45 76,52 86,58" stroke={COLORS.gold} strokeWidth="2.5" fill="none" />
             </G>
           ) : (
             // Normal intact spine
-            <Line x1="60" y1="15" x2="60" y2="70" stroke="#A1A1AA" strokeWidth="2" strokeDasharray="4,2" />
+            <Line x1="60" y1="15" x2="60" y2="70" stroke={COLORS.textDim} strokeWidth="2" strokeDasharray="4,2" />
           )}
 
           {/* Incision Visual Marks (0 to 6) */}
@@ -456,7 +453,7 @@ export function SurgeryMedicalMonitor({
                   y1={24 + (i % 2) * 8}
                   x2={45 + i * 6}
                   y2={38 + (i % 2) * 8}
-                  stroke="#FFFFFF"
+                  stroke={COLORS.danger}
                   strokeWidth="2.5"
                 />
               ))}
@@ -466,17 +463,17 @@ export function SurgeryMedicalMonitor({
 
         {/* Anatomical Status Legend Box */}
         <G transform="translate(180, 85)">
-          <Rect x="0" y="0" width="130" height="75" fill="#121215" rx="6" stroke="#27272A" strokeWidth="1" />
-          <Circle cx="12" cy="18" r="4" fill={vitals.incisions > 0 ? '#FFFFFF' : '#52525B'} />
+          <Rect x="0" y="0" width="130" height="75" fill={COLORS.card} rx="6" stroke={COLORS.slotBorder} strokeWidth="1" />
+          <Circle cx="12" cy="18" r="4" fill={vitals.incisions > 0 ? COLORS.danger : COLORS.borderStrong} />
           {/* Legend dots */}
-          <Circle cx="12" cy="38" r="4" fill={vitals.shatteredBones > 0 || vitals.brokenBones > 0 ? '#FFFFFF' : '#52525B'} />
-          <Circle cx="12" cy="58" r="4" fill={vitals.bleeding > 0 ? '#FFFFFF' : '#52525B'} />
+          <Circle cx="12" cy="38" r="4" fill={vitals.shatteredBones > 0 || vitals.brokenBones > 0 ? COLORS.gold : COLORS.borderStrong} />
+          <Circle cx="12" cy="58" r="4" fill={vitals.bleeding > 0 ? COLORS.danger : COLORS.borderStrong} />
         </G>
 
         {/* Blood / Obscuring Visibility Splatter Overlay */}
         {vitals.isHardToSee && (
           <G>
-            <Rect x="5" y="5" width="310" height="160" fill="#000000" opacity={0.6} />
+            <Rect x="5" y="5" width="310" height="160" fill={COLORS.bg} opacity={0.6} />
             <Path d="M 60 50 Q 80 30 110 40 Q 130 70 90 90 Z" fill="#FFFFFF" opacity={0.3} />
             <Path d="M 210 60 Q 230 40 250 65 Q 240 100 200 90 Z" fill="#FFFFFF" opacity={0.3} />
             <Circle cx="140" cy="110" r="16" fill="#FFFFFF" opacity={0.25} />
@@ -494,7 +491,7 @@ export function SurgeryMedicalMonitor({
 export function SurgeryToolIcon({
   toolId,
   size = 20,
-  color = '#FAFAFA',
+  color = COLORS.gold,
 }: {
   toolId: string;
   size?: number;
@@ -657,9 +654,13 @@ const styles = StyleSheet.create({
     width: '100%',
     borderRadius: 8,
     overflow: 'hidden',
-    borderWidth: 1,
+    borderWidth: 2,
     borderColor: COLORS.border,
-    backgroundColor: COLORS.card,
+    borderTopColor: COLORS.dialogBorderTopLeft,
+    borderLeftColor: COLORS.dialogBorderTopLeft,
+    borderBottomColor: COLORS.dialogBorderBottomRight,
+    borderRightColor: COLORS.dialogBorderBottomRight,
+    backgroundColor: COLORS.cardInner,
     marginBottom: 10,
   },
 });

@@ -374,7 +374,7 @@ export default function FarmsScreen() {
             onPress={() => setBuffs((b) => ({ ...b, harvesterOfSorrows: !b.harvesterOfSorrows }))}
           >
             <View style={styles.buffRow}>
-              <Fuel size={14} color={buffs.harvesterOfSorrows ? COLORS.invertedText : COLORS.textMuted} />
+              <Fuel size={14} color={buffs.harvesterOfSorrows ? COLORS.gold : COLORS.textMuted} />
               <Text style={[styles.buffTitle, buffs.harvesterOfSorrows && styles.buffTitleActive]}>
                 Harvester of Sorrows
               </Text>
@@ -390,7 +390,7 @@ export default function FarmsScreen() {
             onPress={() => setBuffs((b) => ({ ...b, atow: !b.atow }))}
           >
             <View style={styles.buffRow}>
-              <Sparkles size={14} color={buffs.atow ? COLORS.invertedText : COLORS.textMuted} />
+              <Sparkles size={14} color={buffs.atow ? COLORS.gold : COLORS.textMuted} />
               <Text style={[styles.buffTitle, buffs.atow && styles.buffTitleActive]}>
                 ATOW Totem
               </Text>
@@ -406,7 +406,7 @@ export default function FarmsScreen() {
             onPress={() => setBuffs((b) => ({ ...b, buddysBlockHead: !b.buddysBlockHead }))}
           >
             <View style={styles.buffRow}>
-              <Layers size={14} color={buffs.buddysBlockHead ? COLORS.invertedText : COLORS.textMuted} />
+              <Layers size={14} color={buffs.buddysBlockHead ? COLORS.gold : COLORS.textMuted} />
               <Text style={[styles.buffTitle, buffs.buddysBlockHead && styles.buffTitleActive]}>
                 Buddy Head
               </Text>
@@ -460,8 +460,8 @@ export default function FarmsScreen() {
           <View style={styles.bentoItem}>
             <Text style={styles.bentoLabel}>SEEDS RETURNED</Text>
             <Text style={styles.bentoValue}>{calcResult.expectedSeeds.toLocaleString()}</Text>
-            <View style={SHARED_STYLES.badgeTier1}>
-              <Text style={SHARED_STYLES.badgeTier1Text}>
+            <View style={SHARED_STYLES.badgeSurplus}>
+              <Text style={SHARED_STYLES.badgeSurplusText}>
                 +{calcResult.netSeedSurplus.toLocaleString()} SURPLUS
               </Text>
             </View>
@@ -902,33 +902,43 @@ const styles = StyleSheet.create({
     paddingVertical: 8,
     paddingHorizontal: 12,
     borderRadius: 8,
-    borderWidth: 1,
+    borderWidth: 1.5,
   },
   cropPillSelected: {
-    backgroundColor: '#FFFFFF',
-    borderColor: '#FFFFFF',
+    backgroundColor: COLORS.cardActiveBg,
+    borderColor: COLORS.cardActiveBorder,
+    borderTopColor: '#FFE072',
+    borderLeftColor: '#FFE072',
+    borderBottomColor: '#B2881E',
+    borderRightColor: '#B2881E',
   },
   cropPillUnselected: {
-    backgroundColor: '#09090B',
-    borderColor: '#27272A',
+    backgroundColor: COLORS.slotBg,
+    borderColor: COLORS.slotBorder,
+    borderTopColor: COLORS.slotBorderTopLeft,
+    borderLeftColor: COLORS.slotBorderTopLeft,
+    borderBottomColor: COLORS.slotBorderBottomRight,
+    borderRightColor: COLORS.slotBorderBottomRight,
   },
   cropPillText: {
     fontFamily: MONO_FONT,
     fontSize: 12,
     fontWeight: '700',
-    color: '#FAFAFA',
+    color: COLORS.pillInactiveText,
   },
   cropPillTextSelected: {
-    color: '#000000',
+    color: COLORS.textGold,
+    fontWeight: '800',
   },
   cropPillSub: {
     fontFamily: MONO_FONT,
     fontSize: 9,
-    color: '#52525B',
+    color: COLORS.textDim,
     marginTop: 2,
   },
   cropPillSubSelected: {
-    color: '#000000',
+    color: COLORS.text,
+    fontWeight: '700',
   },
   inputPresetRow: {
     flexDirection: 'row',
@@ -938,16 +948,24 @@ const styles = StyleSheet.create({
   presetButton: {
     flex: 1,
     backgroundColor: COLORS.cardInner,
-    borderWidth: 1,
-    borderColor: COLORS.border,
+    borderWidth: 1.5,
+    borderColor: COLORS.slotBorder,
+    borderTopColor: COLORS.slotBorderTopLeft,
+    borderLeftColor: COLORS.slotBorderTopLeft,
+    borderBottomColor: COLORS.slotBorderBottomRight,
+    borderRightColor: COLORS.slotBorderBottomRight,
     paddingVertical: 10,
     borderRadius: 8,
     alignItems: 'center',
     justifyContent: 'center',
   },
   presetButtonActive: {
-    borderColor: COLORS.text,
-    backgroundColor: COLORS.surfaceElevated,
+    backgroundColor: COLORS.cardActiveBg,
+    borderColor: COLORS.cardActiveBorder,
+    borderTopColor: '#FFE072',
+    borderLeftColor: '#FFE072',
+    borderBottomColor: '#B2881E',
+    borderRightColor: '#B2881E',
   },
   presetButtonText: {
     fontFamily: MONO_FONT,
@@ -956,22 +974,27 @@ const styles = StyleSheet.create({
     color: COLORS.textMuted,
   },
   presetButtonTextActive: {
-    color: COLORS.text,
+    color: COLORS.textGold,
+    fontWeight: '800',
   },
   customInputWrapper: {
     flex: 1,
   },
   treeNumericInput: {
     backgroundColor: COLORS.cardInner,
-    borderWidth: 1,
-    borderColor: COLORS.border,
+    borderWidth: 1.5,
+    borderColor: COLORS.slotBorder,
+    borderTopColor: COLORS.slotBorderTopLeft,
+    borderLeftColor: COLORS.slotBorderTopLeft,
+    borderBottomColor: COLORS.slotBorderBottomRight,
+    borderRightColor: COLORS.slotBorderBottomRight,
     borderRadius: 8,
     paddingVertical: 9,
     paddingHorizontal: 12,
     color: COLORS.text,
     fontFamily: MONO_FONT,
     fontSize: 13,
-    fontWeight: '700',
+    fontWeight: '800',
     textAlign: 'center',
   },
   stepperContainer: {
@@ -979,8 +1002,12 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     backgroundColor: COLORS.cardInner,
-    borderWidth: 1,
-    borderColor: COLORS.border,
+    borderWidth: 1.5,
+    borderColor: COLORS.slotBorder,
+    borderTopColor: COLORS.slotBorderTopLeft,
+    borderLeftColor: COLORS.slotBorderTopLeft,
+    borderBottomColor: COLORS.slotBorderBottomRight,
+    borderRightColor: COLORS.slotBorderBottomRight,
     borderRadius: 8,
     padding: 12,
     marginTop: 12,
@@ -1004,8 +1031,8 @@ const styles = StyleSheet.create({
   stepperBtn: {
     width: 32,
     height: 32,
-    backgroundColor: COLORS.surfaceElevated,
-    borderWidth: 1,
+    backgroundColor: COLORS.card,
+    borderWidth: 1.5,
     borderColor: COLORS.border,
     borderRadius: 6,
     alignItems: 'center',
@@ -1015,7 +1042,7 @@ const styles = StyleSheet.create({
     fontFamily: MONO_FONT,
     fontSize: 16,
     fontWeight: '800',
-    color: COLORS.text,
+    color: COLORS.gold,
   },
   stepperValueBox: {
     minWidth: 44,
@@ -1035,22 +1062,34 @@ const styles = StyleSheet.create({
   buffCard: {
     flexBasis: '48%',
     flexGrow: 1,
-    backgroundColor: COLORS.cardInner,
-    borderWidth: 1,
-    borderColor: COLORS.border,
+    backgroundColor: COLORS.slotBg,
+    borderWidth: 1.5,
+    borderColor: COLORS.slotBorder,
+    borderTopColor: COLORS.slotBorderTopLeft,
+    borderLeftColor: COLORS.slotBorderTopLeft,
+    borderBottomColor: COLORS.slotBorderBottomRight,
+    borderRightColor: COLORS.slotBorderBottomRight,
     borderRadius: 8,
     padding: 10,
   },
   buffCardActive: {
-    backgroundColor: COLORS.invertedBg,
-    borderColor: COLORS.invertedBg,
+    backgroundColor: COLORS.cardActiveBg,
+    borderColor: COLORS.cardActiveBorder,
+    borderTopColor: '#FFE072',
+    borderLeftColor: '#FFE072',
+    borderBottomColor: '#B2881E',
+    borderRightColor: '#B2881E',
   },
   buffCardStatic: {
     flexBasis: '48%',
     flexGrow: 1,
     backgroundColor: COLORS.cardInner,
-    borderWidth: 1,
-    borderColor: COLORS.border,
+    borderWidth: 1.5,
+    borderColor: COLORS.slotBorder,
+    borderTopColor: COLORS.slotBorderTopLeft,
+    borderLeftColor: COLORS.slotBorderTopLeft,
+    borderBottomColor: COLORS.slotBorderBottomRight,
+    borderRightColor: COLORS.slotBorderBottomRight,
     borderRadius: 8,
     padding: 10,
   },
@@ -1064,19 +1103,20 @@ const styles = StyleSheet.create({
     fontFamily: MONO_FONT,
     fontSize: 11,
     fontWeight: '700',
-    color: COLORS.text,
+    color: COLORS.pillInactiveText,
   },
   buffTitleActive: {
-    color: COLORS.invertedText,
+    color: COLORS.textGold,
+    fontWeight: '800',
   },
   buffDesc: {
     fontFamily: MONO_FONT,
     fontSize: 8.5,
-    color: COLORS.textMuted,
+    color: COLORS.textDim,
   },
   buffDescActive: {
-    color: COLORS.invertedText,
-    fontWeight: '500',
+    color: COLORS.textMuted,
+    fontWeight: '600',
   },
   roleLevelSelector: {
     flexDirection: 'row',
@@ -1085,25 +1125,34 @@ const styles = StyleSheet.create({
   },
   roleLevelPill: {
     flex: 1,
-    paddingVertical: 3,
-    backgroundColor: COLORS.surfaceElevated,
-    borderWidth: 1,
-    borderColor: COLORS.border,
+    paddingVertical: 4,
+    backgroundColor: COLORS.cardInner,
+    borderWidth: 1.5,
+    borderColor: COLORS.slotBorder,
+    borderTopColor: COLORS.slotBorderTopLeft,
+    borderLeftColor: COLORS.slotBorderTopLeft,
+    borderBottomColor: COLORS.slotBorderBottomRight,
+    borderRightColor: COLORS.slotBorderBottomRight,
     borderRadius: 4,
     alignItems: 'center',
   },
   roleLevelPillActive: {
-    backgroundColor: COLORS.invertedBg,
-    borderColor: COLORS.invertedBg,
+    backgroundColor: COLORS.cardActiveBg,
+    borderColor: COLORS.cardActiveBorder,
+    borderTopColor: '#FFE072',
+    borderLeftColor: '#FFE072',
+    borderBottomColor: '#B2881E',
+    borderRightColor: '#B2881E',
   },
   roleLevelPillText: {
     fontFamily: MONO_FONT,
     fontSize: 9,
     fontWeight: '700',
-    color: COLORS.textMuted,
+    color: COLORS.textDim,
   },
   roleLevelPillTextActive: {
-    color: COLORS.invertedText,
+    color: COLORS.gold,
+    fontWeight: '800',
   },
   bentoGrid: {
     flexDirection: 'row',
@@ -1114,23 +1163,31 @@ const styles = StyleSheet.create({
     flexBasis: '48%',
     flexGrow: 1,
     backgroundColor: COLORS.cardInner,
-    borderWidth: 1,
-    borderColor: COLORS.border,
+    borderWidth: 1.5,
+    borderColor: COLORS.slotBorder,
+    borderTopColor: COLORS.slotBorderTopLeft,
+    borderLeftColor: COLORS.slotBorderTopLeft,
+    borderBottomColor: COLORS.slotBorderBottomRight,
+    borderRightColor: COLORS.slotBorderBottomRight,
     borderRadius: 8,
     padding: 12,
   },
   bentoItemFull: {
     flexBasis: '100%',
-    backgroundColor: COLORS.surfaceElevated,
-    borderWidth: 1,
-    borderColor: COLORS.borderLight,
+    backgroundColor: COLORS.card,
+    borderWidth: 2,
+    borderColor: COLORS.border,
+    borderTopColor: COLORS.dialogBorderTopLeft,
+    borderLeftColor: COLORS.dialogBorderTopLeft,
+    borderBottomColor: COLORS.dialogBorderBottomRight,
+    borderRightColor: COLORS.dialogBorderBottomRight,
   },
   bentoLabel: {
     fontFamily: MONO_FONT,
     fontSize: 9,
-    fontWeight: '700',
+    fontWeight: '800',
     letterSpacing: 1.1,
-    color: COLORS.textMuted,
+    color: COLORS.gold,
     marginBottom: 4,
   },
   bentoValue: {
@@ -1160,14 +1217,14 @@ const styles = StyleSheet.create({
     fontFamily: MONO_FONT,
     fontSize: 22,
     fontWeight: '900',
-    color: COLORS.text,
+    color: COLORS.badgeSurplusText,
     letterSpacing: 0.5,
   },
   profitDlMono: {
     fontFamily: MONO_FONT,
     fontSize: 12,
     fontWeight: '700',
-    color: COLORS.textMuted,
+    color: COLORS.textGold,
     marginTop: 2,
   },
   gemPackRateBox: {
@@ -1180,14 +1237,18 @@ const styles = StyleSheet.create({
   },
   gemRateInput: {
     backgroundColor: COLORS.cardInner,
-    borderWidth: 1,
-    borderColor: COLORS.border,
+    borderWidth: 1.5,
+    borderColor: COLORS.slotBorder,
+    borderTopColor: COLORS.slotBorderTopLeft,
+    borderLeftColor: COLORS.slotBorderTopLeft,
+    borderBottomColor: COLORS.slotBorderBottomRight,
+    borderRightColor: COLORS.slotBorderBottomRight,
     borderRadius: 4,
     paddingHorizontal: 6,
     paddingVertical: 2,
     fontFamily: MONO_FONT,
     fontSize: 12,
-    fontWeight: '700',
+    fontWeight: '800',
     color: COLORS.text,
     textAlign: 'right',
     width: 60,
@@ -1201,8 +1262,12 @@ const styles = StyleSheet.create({
   },
   addFormContainer: {
     backgroundColor: COLORS.cardInner,
-    borderWidth: 1,
-    borderColor: COLORS.border,
+    borderWidth: 1.5,
+    borderColor: COLORS.slotBorder,
+    borderTopColor: COLORS.slotBorderTopLeft,
+    borderLeftColor: COLORS.slotBorderTopLeft,
+    borderBottomColor: COLORS.slotBorderBottomRight,
+    borderRightColor: COLORS.slotBorderBottomRight,
     borderRadius: 8,
     padding: 12,
     marginTop: 12,
@@ -1215,9 +1280,9 @@ const styles = StyleSheet.create({
   assignCategorySubLabel: {
     fontFamily: MONO_FONT,
     fontSize: 9,
-    fontWeight: '700',
+    fontWeight: '800',
     letterSpacing: 1.1,
-    color: COLORS.textMuted,
+    color: COLORS.gold,
   },
   assignDivider: {
     height: 1,
@@ -1225,9 +1290,13 @@ const styles = StyleSheet.create({
     marginVertical: 10,
   },
   textInput: {
-    backgroundColor: COLORS.surfaceElevated,
-    borderWidth: 1,
-    borderColor: COLORS.border,
+    backgroundColor: COLORS.cardInner,
+    borderWidth: 1.5,
+    borderColor: COLORS.slotBorder,
+    borderTopColor: COLORS.slotBorderTopLeft,
+    borderLeftColor: COLORS.slotBorderTopLeft,
+    borderBottomColor: COLORS.slotBorderBottomRight,
+    borderRightColor: COLORS.slotBorderBottomRight,
     borderRadius: 6,
     paddingHorizontal: 12,
     paddingVertical: 8,
@@ -1247,19 +1316,19 @@ const styles = StyleSheet.create({
   cropGroupCard: {
     backgroundColor: COLORS.cardInner,
     borderRadius: 8,
-    borderWidth: 1,
-    borderColor: COLORS.border,
+    borderWidth: 1.5,
+    borderColor: COLORS.slotBorder,
     overflow: 'hidden',
   },
   cropGroupHeader: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    backgroundColor: COLORS.surfaceElevated,
+    backgroundColor: COLORS.card,
     paddingHorizontal: 12,
     paddingVertical: 9,
-    borderBottomWidth: 1,
-    borderBottomColor: COLORS.border,
+    borderBottomWidth: 1.5,
+    borderBottomColor: COLORS.slotBorder,
   },
   cropGroupHeaderTitleRow: {
     flexDirection: 'row',
@@ -1271,13 +1340,13 @@ const styles = StyleSheet.create({
   cropGroupGlyph: {
     fontFamily: MONO_FONT,
     fontSize: 10,
-    color: COLORS.text,
+    color: COLORS.gold,
   },
   cropGroupTitle: {
     fontFamily: MONO_FONT,
     fontSize: 12,
     fontWeight: '800',
-    color: COLORS.text,
+    color: COLORS.gold,
     letterSpacing: 0.8,
   },
   cropGroupHeaderActions: {
@@ -1304,9 +1373,9 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 4,
-    backgroundColor: COLORS.cardInner,
+    backgroundColor: COLORS.badgePrimaryBg,
     borderWidth: 1,
-    borderColor: COLORS.borderStrong,
+    borderColor: COLORS.badgePrimaryBorder,
     paddingHorizontal: 7,
     paddingVertical: 3,
     borderRadius: 4,
@@ -1314,8 +1383,8 @@ const styles = StyleSheet.create({
   quickAddTriggerText: {
     fontFamily: MONO_FONT,
     fontSize: 9,
-    fontWeight: '700',
-    color: COLORS.text,
+    fontWeight: '800',
+    color: COLORS.badgePrimaryText,
     letterSpacing: 0.5,
   },
   cropGroupRows: {
@@ -1372,11 +1441,11 @@ const styles = StyleSheet.create({
   farmRowProgressTrack: {
     flex: 1,
     height: 6,
-    backgroundColor: COLORS.surfaceElevated,
+    backgroundColor: COLORS.cardInner,
     borderRadius: 3,
     overflow: 'hidden',
     borderWidth: 0.5,
-    borderColor: COLORS.border,
+    borderColor: COLORS.slotBorder,
   },
   farmRowProgressFill: {
     height: '100%',
@@ -1391,7 +1460,7 @@ const styles = StyleSheet.create({
     textAlign: 'right',
   },
   farmRowPercentReady: {
-    color: COLORS.text,
+    color: COLORS.badgeSurplusText,
   },
   farmRowActionsRow: {
     flexDirection: 'row',
@@ -1416,29 +1485,33 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 4,
-    backgroundColor: COLORS.surfaceElevated,
+    backgroundColor: COLORS.cardInner,
     borderWidth: 1,
-    borderColor: COLORS.border,
+    borderColor: COLORS.slotBorder,
     paddingHorizontal: 8,
     paddingVertical: 5,
     borderRadius: 5,
   },
   farmActionBtnActive: {
-    backgroundColor: COLORS.invertedBg,
-    borderColor: COLORS.invertedBg,
+    backgroundColor: COLORS.cardActiveBg,
+    borderColor: COLORS.cardActiveBorder,
+    borderTopColor: '#FFE072',
+    borderLeftColor: '#FFE072',
+    borderBottomColor: '#B2881E',
+    borderRightColor: '#B2881E',
   },
   farmActionBtnText: {
     fontFamily: MONO_FONT,
     fontSize: 10,
     fontWeight: '700',
-    color: COLORS.text,
+    color: COLORS.textMuted,
     letterSpacing: 0.4,
   },
   farmActionBtnTextActive: {
     fontFamily: MONO_FONT,
     fontSize: 10,
     fontWeight: '800',
-    color: COLORS.invertedText,
+    color: COLORS.gold,
     letterSpacing: 0.4,
   },
   farmDeleteBtn: {
@@ -1452,8 +1525,8 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     backgroundColor: COLORS.cardInner,
     borderRadius: 8,
-    borderWidth: 1,
-    borderColor: COLORS.border,
+    borderWidth: 1.5,
+    borderColor: COLORS.slotBorder,
     borderStyle: 'dashed',
     marginVertical: 8,
   },
@@ -1461,7 +1534,7 @@ const styles = StyleSheet.create({
     fontFamily: MONO_FONT,
     fontSize: 12,
     fontWeight: '800',
-    color: COLORS.textMuted,
+    color: COLORS.gold,
     letterSpacing: 0.8,
     marginBottom: 4,
   },
@@ -1475,15 +1548,15 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    backgroundColor: COLORS.surfaceElevated,
-    borderWidth: 1,
-    borderColor: COLORS.border,
+    backgroundColor: COLORS.cardInner,
+    borderWidth: 1.5,
+    borderColor: COLORS.slotBorder,
     borderRadius: 8,
     padding: 10,
     marginTop: 12,
   },
   advanceAlertToggleBoxActive: {
-    borderColor: COLORS.borderLight,
+    borderColor: COLORS.border,
   },
   advanceAlertLeft: {
     flexDirection: 'row',
@@ -1514,8 +1587,12 @@ const styles = StyleSheet.create({
     borderWidth: 1,
   },
   advanceAlertStatusPillActive: {
-    backgroundColor: COLORS.invertedBg,
-    borderColor: COLORS.invertedBg,
+    backgroundColor: COLORS.cardActiveBg,
+    borderColor: COLORS.cardActiveBorder,
+    borderTopColor: '#FFE072',
+    borderLeftColor: '#FFE072',
+    borderBottomColor: '#B2881E',
+    borderRightColor: '#B2881E',
   },
   advanceAlertStatusPillInactive: {
     backgroundColor: COLORS.cardInner,
@@ -1529,7 +1606,7 @@ const styles = StyleSheet.create({
     letterSpacing: 0.5,
   },
   advanceAlertStatusTextActive: {
-    color: COLORS.invertedText,
+    color: COLORS.gold,
   },
   farmAlertBtn: {
     flexDirection: 'row',
@@ -1541,12 +1618,16 @@ const styles = StyleSheet.create({
     borderWidth: 1,
   },
   farmAlertBtnActive: {
-    backgroundColor: COLORS.invertedBg,
-    borderColor: COLORS.invertedBg,
+    backgroundColor: COLORS.cardActiveBg,
+    borderColor: COLORS.cardActiveBorder,
+    borderTopColor: '#FFE072',
+    borderLeftColor: '#FFE072',
+    borderBottomColor: '#B2881E',
+    borderRightColor: '#B2881E',
   },
   farmAlertBtnInactive: {
-    backgroundColor: COLORS.surfaceElevated,
-    borderColor: COLORS.border,
+    backgroundColor: COLORS.cardInner,
+    borderColor: COLORS.slotBorder,
   },
   farmAlertBtnText: {
     fontFamily: MONO_FONT,
@@ -1556,7 +1637,7 @@ const styles = StyleSheet.create({
     letterSpacing: 0.4,
   },
   farmAlertBtnTextActive: {
-    color: COLORS.invertedText,
+    color: COLORS.gold,
     fontWeight: '800',
   },
 });

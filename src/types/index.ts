@@ -136,9 +136,37 @@ export interface SplicingNode {
   subTreeB?: SplicingNode;
 }
 
-export interface MassCraftPlan {
+export interface BaseSeedRequirement {
+  name: string;
+  countPerBatch?: number;
+  ratio?: number;
+  avgWlRatio?: number;
+}
+
+export interface SpliceStep {
+  stepNumber: number;
+  seedA: string;
+  seedB: string;
+  result: string;
+  rarity: number;
+  ratioPerTarget?: number; // multiplier needed relative to target quantity
+  note?: string;
+  branch?: string;
+}
+
+export type MassCraftCategory = 'FURNITURE' | 'PROVIDER' | 'FOOD' | 'CONSUMABLE';
+
+export interface MassCraftItem {
   id: string;
   name: string;
+  category: MassCraftCategory;
+  averageYield: number; // 1 for normal blocks, 2.5 for multi-drop paints
+  estBlockRevenueWl?: number;
+  baseSeedsRequired: BaseSeedRequirement[];
+  steps: SpliceStep[];
+}
+
+export interface MassCraftPlan extends MassCraftItem {
   rarity: number;
   tier: number;
   tree: SplicingNode;
@@ -254,3 +282,16 @@ export interface RoleDayInfo {
   perks: string;
   recommendation: string;
 }
+
+// ========================
+// 6. SETTINGS TYPES
+// ========================
+export interface AppSettings {
+  notificationsEnabled: boolean;
+  harvestReadyAlert: boolean;
+  advanceWarningAlert: boolean;
+  eventAlerts: boolean;
+  soundEnabled: boolean;
+  vibrationEnabled: boolean;
+}
+

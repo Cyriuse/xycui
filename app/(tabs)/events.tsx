@@ -9,17 +9,11 @@ import {
 import {
   CalendarDays,
   Sparkles,
-  Flame,
   Award,
-  Clock,
-  Layers,
-  TrendingUp,
-  ShieldCheck,
   Terminal,
 } from 'lucide-react-native';
 import { COLORS, MONO_FONT, SHARED_STYLES } from '../../src/constants/theme';
 import { GT_MONTH_EVENTS } from '../../src/constants/gtData';
-import { EventTier, EventPlaystyle, GtMonthEvent } from '../../src/types';
 import { getDaysUntil28th, getCurrentRoleDay } from '../../src/utils/calculations';
 
 export default function EventsScreen() {
@@ -51,7 +45,7 @@ export default function EventsScreen() {
       <View style={styles.terminalBanner}>
         <View style={styles.terminalHeaderRow}>
           <View style={styles.terminalTag}>
-            <Terminal size={13} color={COLORS.invertedText} />
+            <Terminal size={13} color={COLORS.badgePrimaryText} />
             <Text style={styles.terminalTagText}>CYCLE_MONITOR // TERMINAL</Text>
           </View>
           <Text style={styles.terminalLiveText}>LIVE TICK</Text>
@@ -62,7 +56,7 @@ export default function EventsScreen() {
           {/* Night of the Comet (28th) */}
           <View style={styles.cycleCard}>
             <View style={styles.cycleCardHeader}>
-              <Sparkles size={14} color={COLORS.text} />
+              <Sparkles size={14} color={COLORS.goldActive} />
               <Text style={styles.cycleCardLabel}>NIGHT OF THE COMET</Text>
             </View>
             <Text style={styles.cycleMainMono}>
@@ -76,7 +70,7 @@ export default function EventsScreen() {
           {/* Active 6-Day Role Day */}
           <View style={styles.cycleCard}>
             <View style={styles.cycleCardHeader}>
-              <Award size={14} color={COLORS.text} />
+              <Award size={14} color={COLORS.goldActive} />
               <Text style={styles.cycleCardLabel}>ACTIVE ROLE DAY</Text>
             </View>
             <Text style={styles.cycleMainMono}>{currentRole.roleInfo.role.toUpperCase()}</Text>
@@ -89,7 +83,7 @@ export default function EventsScreen() {
         {/* Role Perk Description */}
         <View style={styles.rolePerkBox}>
           <Text style={styles.rolePerkText}>
-            <Text style={{ fontWeight: '800', color: COLORS.text }}>Perk: </Text>
+            <Text style={{ fontWeight: '800', color: COLORS.gold }}>Perk: </Text>
             {currentRole.roleInfo.perks}
           </Text>
           <Text style={styles.roleAdviceText}>
@@ -103,7 +97,7 @@ export default function EventsScreen() {
       <View style={SHARED_STYLES.card}>
         <View style={styles.cardHeaderRow}>
           <View style={styles.headerTitleGroup}>
-            <CalendarDays size={16} color={COLORS.text} />
+            <CalendarDays size={16} color={COLORS.goldActive} />
             <Text style={SHARED_STYLES.monoHeading}>12-MONTH EVENT PLAYBOOK</Text>
           </View>
           <View style={SHARED_STYLES.badgeTier1}>
@@ -243,9 +237,13 @@ const styles = StyleSheet.create({
   },
   terminalBanner: {
     backgroundColor: COLORS.card,
-    borderWidth: 1,
-    borderColor: COLORS.borderStrong,
-    borderRadius: 12,
+    borderWidth: 2,
+    borderColor: COLORS.border,
+    borderTopColor: COLORS.dialogBorderTopLeft,
+    borderLeftColor: COLORS.dialogBorderTopLeft,
+    borderBottomColor: COLORS.dialogBorderBottomRight,
+    borderRightColor: COLORS.dialogBorderBottomRight,
+    borderRadius: 8,
     padding: 14,
     marginBottom: 14,
   },
@@ -259,7 +257,9 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 6,
-    backgroundColor: COLORS.invertedBg,
+    backgroundColor: COLORS.badgePrimaryBg,
+    borderWidth: 1,
+    borderColor: COLORS.badgePrimaryBorder,
     paddingHorizontal: 8,
     paddingVertical: 3,
     borderRadius: 4,
@@ -268,14 +268,14 @@ const styles = StyleSheet.create({
     fontFamily: MONO_FONT,
     fontSize: 9.5,
     fontWeight: '900',
-    color: COLORS.invertedText,
+    color: COLORS.badgePrimaryText,
     letterSpacing: 1,
   },
   terminalLiveText: {
     fontFamily: MONO_FONT,
     fontSize: 9,
     fontWeight: '700',
-    color: COLORS.textMuted,
+    color: COLORS.gold,
     letterSpacing: 1,
   },
   cycleGrid: {
@@ -285,8 +285,12 @@ const styles = StyleSheet.create({
   cycleCard: {
     flex: 1,
     backgroundColor: COLORS.cardInner,
-    borderWidth: 1,
-    borderColor: COLORS.border,
+    borderWidth: 1.5,
+    borderColor: COLORS.slotBorder,
+    borderTopColor: COLORS.slotBorderTopLeft,
+    borderLeftColor: COLORS.slotBorderTopLeft,
+    borderBottomColor: COLORS.slotBorderBottomRight,
+    borderRightColor: COLORS.slotBorderBottomRight,
     borderRadius: 8,
     padding: 10,
   },
@@ -300,28 +304,33 @@ const styles = StyleSheet.create({
     fontFamily: MONO_FONT,
     fontSize: 8.5,
     fontWeight: '700',
-    color: COLORS.textMuted,
+    color: COLORS.gold,
+    letterSpacing: 1.1,
   },
   cycleMainMono: {
     fontFamily: MONO_FONT,
     fontSize: 16,
     fontWeight: '900',
-    color: COLORS.text,
+    color: COLORS.goldActive,
     letterSpacing: 0.5,
   },
   cycleSubMono: {
     fontFamily: MONO_FONT,
     fontSize: 9,
-    color: COLORS.textDim,
+    color: COLORS.textMuted,
     marginTop: 2,
   },
   rolePerkBox: {
-    backgroundColor: COLORS.surfaceElevated,
-    borderRadius: 6,
+    backgroundColor: COLORS.cardInner,
+    borderRadius: 8,
     padding: 10,
     marginTop: 10,
-    borderWidth: 1,
-    borderColor: COLORS.border,
+    borderWidth: 1.5,
+    borderColor: COLORS.slotBorder,
+    borderTopColor: COLORS.slotBorderTopLeft,
+    borderLeftColor: COLORS.slotBorderTopLeft,
+    borderBottomColor: COLORS.slotBorderBottomRight,
+    borderRightColor: COLORS.slotBorderBottomRight,
     gap: 4,
   },
   rolePerkText: {
@@ -355,48 +364,64 @@ const styles = StyleSheet.create({
   tierFilterBtn: {
     flex: 1,
     backgroundColor: COLORS.cardInner,
-    borderWidth: 1,
-    borderColor: COLORS.border,
+    borderWidth: 1.5,
+    borderColor: COLORS.slotBorder,
+    borderTopColor: COLORS.slotBorderTopLeft,
+    borderLeftColor: COLORS.slotBorderTopLeft,
+    borderBottomColor: COLORS.slotBorderBottomRight,
+    borderRightColor: COLORS.slotBorderBottomRight,
     borderRadius: 6,
     paddingVertical: 7,
     alignItems: 'center',
   },
   tierFilterBtnActive: {
-    backgroundColor: COLORS.invertedBg,
-    borderColor: COLORS.invertedBg,
+    backgroundColor: COLORS.pillActiveBg,
+    borderColor: COLORS.pillActiveBorder,
+    borderTopColor: COLORS.pillActiveBorder,
+    borderLeftColor: COLORS.pillActiveBorder,
+    borderBottomColor: COLORS.pillActiveBorder,
+    borderRightColor: COLORS.pillActiveBorder,
   },
   tierFilterText: {
     fontFamily: MONO_FONT,
     fontSize: 9,
     fontWeight: '700',
-    color: COLORS.textMuted,
+    color: COLORS.pillInactiveText,
   },
   tierFilterTextActive: {
-    color: COLORS.invertedText,
-    fontWeight: '800',
+    color: COLORS.pillActiveText,
+    fontWeight: '900',
   },
   playstyleFilterBtn: {
     flex: 1,
     backgroundColor: COLORS.cardInner,
-    borderWidth: 1,
-    borderColor: COLORS.border,
+    borderWidth: 1.5,
+    borderColor: COLORS.slotBorder,
+    borderTopColor: COLORS.slotBorderTopLeft,
+    borderLeftColor: COLORS.slotBorderTopLeft,
+    borderBottomColor: COLORS.slotBorderBottomRight,
+    borderRightColor: COLORS.slotBorderBottomRight,
     borderRadius: 6,
     paddingVertical: 6,
     alignItems: 'center',
   },
   playstyleFilterBtnActive: {
-    backgroundColor: COLORS.invertedBg,
-    borderColor: COLORS.invertedBg,
+    backgroundColor: COLORS.pillActiveBg,
+    borderColor: COLORS.pillActiveBorder,
+    borderTopColor: COLORS.pillActiveBorder,
+    borderLeftColor: COLORS.pillActiveBorder,
+    borderBottomColor: COLORS.pillActiveBorder,
+    borderRightColor: COLORS.pillActiveBorder,
   },
   playstyleFilterText: {
     fontFamily: MONO_FONT,
     fontSize: 8,
     fontWeight: '700',
-    color: COLORS.textMuted,
+    color: COLORS.pillInactiveText,
   },
   playstyleFilterTextActive: {
-    color: COLORS.invertedText,
-    fontWeight: '800',
+    color: COLORS.pillActiveText,
+    fontWeight: '900',
   },
   eventsList: {
     gap: 12,
@@ -404,8 +429,12 @@ const styles = StyleSheet.create({
   },
   eventCard: {
     backgroundColor: COLORS.cardInner,
-    borderWidth: 1,
-    borderColor: COLORS.border,
+    borderWidth: 1.5,
+    borderColor: COLORS.slotBorder,
+    borderTopColor: COLORS.slotBorderTopLeft,
+    borderLeftColor: COLORS.slotBorderTopLeft,
+    borderBottomColor: COLORS.slotBorderBottomRight,
+    borderRightColor: COLORS.slotBorderBottomRight,
     borderRadius: 8,
     padding: 12,
   },
@@ -432,7 +461,7 @@ const styles = StyleSheet.create({
     fontFamily: MONO_FONT,
     fontSize: 14,
     fontWeight: '800',
-    color: COLORS.text,
+    color: COLORS.gold,
     letterSpacing: 0.5,
   },
   profitBracketBox: {
@@ -447,11 +476,11 @@ const styles = StyleSheet.create({
     fontFamily: MONO_FONT,
     fontSize: 12,
     fontWeight: '800',
-    color: COLORS.text,
+    color: COLORS.goldActive,
     marginTop: 2,
   },
   strategyBlock: {
-    backgroundColor: COLORS.surfaceElevated,
+    backgroundColor: COLORS.card,
     borderRadius: 6,
     padding: 8,
     borderWidth: 1,
@@ -461,8 +490,8 @@ const styles = StyleSheet.create({
     fontFamily: MONO_FONT,
     fontSize: 8,
     fontWeight: '800',
-    color: COLORS.textMuted,
-    letterSpacing: 0.8,
+    color: COLORS.gold,
+    letterSpacing: 1.1,
     marginBottom: 2,
   },
   strategyBody: {
@@ -475,7 +504,7 @@ const styles = StyleSheet.create({
     marginTop: 8,
     paddingTop: 8,
     borderTopWidth: 1,
-    borderTopColor: COLORS.surfaceElevated,
+    borderTopColor: COLORS.slotBorder,
     flexDirection: 'row',
     alignItems: 'center',
     gap: 6,
@@ -493,7 +522,7 @@ const styles = StyleSheet.create({
     gap: 4,
   },
   itemPill: {
-    backgroundColor: COLORS.surfaceElevated,
+    backgroundColor: COLORS.card,
     borderWidth: 1,
     borderColor: COLORS.border,
     paddingHorizontal: 6,

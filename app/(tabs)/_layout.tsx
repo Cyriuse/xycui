@@ -8,6 +8,7 @@ import {
   CalendarDays,
   ShieldCheck,
   Terminal,
+  Settings,
 } from 'lucide-react-native';
 import { COLORS, MONO_FONT } from '../../src/constants/theme';
 
@@ -17,9 +18,9 @@ export default function TabLayout() {
       screenOptions={{
         headerShown: true,
         headerStyle: {
-          backgroundColor: COLORS.bg,
-          borderBottomWidth: 1,
-          borderBottomColor: COLORS.border,
+          backgroundColor: COLORS.tabBarBg,
+          borderBottomWidth: 2,
+          borderBottomColor: COLORS.tabBarBorder,
           elevation: 0,
           shadowOpacity: 0,
           height: Platform.OS === 'ios' ? 96 : 56,
@@ -27,7 +28,7 @@ export default function TabLayout() {
         headerTitle: () => (
           <View style={styles.headerLeftContainer}>
             <View style={styles.headerLogoBadge}>
-              <Terminal size={14} color={COLORS.invertedText} />
+              <Terminal size={14} color={COLORS.badgePrimaryText} />
             </View>
             <View>
               <Text style={styles.headerBrandText}>[xycui]</Text>
@@ -36,21 +37,36 @@ export default function TabLayout() {
           </View>
         ),
         headerRight: () => (
-          <Pressable
-            onPress={() => router.push('/modal')}
-            style={({ pressed }) => [
-              styles.headerDisclaimerBtn,
-              pressed && { opacity: 0.7 },
-            ]}
-          >
-            <ShieldCheck size={13} color={COLORS.text} />
-            <Text style={styles.headerDisclaimerText}>BAN-SAFE</Text>
-          </Pressable>
+          <View style={styles.headerRightContainer}>
+            <Pressable
+              onPress={() => router.push('/settings' as any)}
+              style={({ pressed }) => [
+                styles.headerGearBtn,
+                pressed && { opacity: 0.7 },
+              ]}
+              accessibilityLabel="Settings"
+              accessibilityRole="button"
+            >
+              <Settings size={15} color={COLORS.goldActive} />
+            </Pressable>
+            <Pressable
+              onPress={() => router.push('/modal')}
+              style={({ pressed }) => [
+                styles.headerDisclaimerBtn,
+                pressed && { opacity: 0.7 },
+              ]}
+              accessibilityLabel="Ban-Safe Info"
+              accessibilityRole="button"
+            >
+              <ShieldCheck size={13} color={COLORS.badgePrimaryText} />
+              <Text style={styles.headerDisclaimerText}>BAN-SAFE</Text>
+            </Pressable>
+          </View>
         ),
         tabBarStyle: {
-          backgroundColor: COLORS.bg,
-          borderTopWidth: 1,
-          borderTopColor: COLORS.border,
+          backgroundColor: COLORS.tabBarBg,
+          borderTopWidth: 2,
+          borderTopColor: COLORS.tabBarBorder,
           height: Platform.OS === 'ios' ? 84 : 64,
           paddingTop: 8,
           paddingBottom: Platform.OS === 'ios' ? 24 : 10,
@@ -62,13 +78,13 @@ export default function TabLayout() {
           justifyContent: 'center',
           alignItems: 'center',
         },
-        tabBarActiveTintColor: COLORS.text,
-        tabBarInactiveTintColor: COLORS.textDim,
+        tabBarActiveTintColor: COLORS.tabBarActive,
+        tabBarInactiveTintColor: COLORS.tabBarInactive,
         tabBarLabelStyle: {
           fontFamily: MONO_FONT,
           fontSize: 9,
-          fontWeight: '700',
-          letterSpacing: 0.6,
+          fontWeight: '800',
+          letterSpacing: 0.8,
           textTransform: 'uppercase',
           marginTop: 3,
         },
@@ -79,7 +95,7 @@ export default function TabLayout() {
         options={{
           title: 'Farms',
           tabBarIcon: ({ color, focused }) => (
-            <Sprout size={20} color={focused ? COLORS.text : COLORS.textDim} strokeWidth={focused ? 2.4 : 1.8} />
+            <Sprout size={20} color={focused ? COLORS.tabBarActive : COLORS.tabBarInactive} strokeWidth={focused ? 2.4 : 1.8} />
           ),
         }}
       />
@@ -88,7 +104,7 @@ export default function TabLayout() {
         options={{
           title: 'Craft',
           tabBarIcon: ({ color, focused }) => (
-            <Hammer size={20} color={focused ? COLORS.text : COLORS.textDim} strokeWidth={focused ? 2.4 : 1.8} />
+            <Hammer size={20} color={focused ? COLORS.tabBarActive : COLORS.tabBarInactive} strokeWidth={focused ? 2.4 : 1.8} />
           ),
         }}
       />
@@ -97,7 +113,7 @@ export default function TabLayout() {
         options={{
           title: 'Sim',
           tabBarIcon: ({ color, focused }) => (
-            <Activity size={20} color={focused ? COLORS.text : COLORS.textDim} strokeWidth={focused ? 2.4 : 1.8} />
+            <Activity size={20} color={focused ? COLORS.tabBarActive : COLORS.tabBarInactive} strokeWidth={focused ? 2.4 : 1.8} />
           ),
         }}
       />
@@ -106,7 +122,7 @@ export default function TabLayout() {
         options={{
           title: 'Events',
           tabBarIcon: ({ color, focused }) => (
-            <CalendarDays size={20} color={focused ? COLORS.text : COLORS.textDim} strokeWidth={focused ? 2.4 : 1.8} />
+            <CalendarDays size={20} color={focused ? COLORS.tabBarActive : COLORS.tabBarInactive} strokeWidth={focused ? 2.4 : 1.8} />
           ),
         }}
       />
@@ -121,41 +137,61 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   headerLogoBadge: {
-    backgroundColor: COLORS.invertedBg,
+    backgroundColor: COLORS.badgePrimaryBg,
     padding: 4,
     borderRadius: 4,
+    borderWidth: 1,
+    borderColor: COLORS.badgePrimaryBorder,
   },
   headerBrandText: {
     fontFamily: MONO_FONT,
     fontSize: 14,
     fontWeight: '800',
-    color: COLORS.text,
+    color: COLORS.gold,
     letterSpacing: 1.2,
   },
   headerSubText: {
     fontFamily: MONO_FONT,
     fontSize: 7.5,
-    fontWeight: '600',
+    fontWeight: '700',
     color: COLORS.textMuted,
     letterSpacing: 0.8,
+  },
+  headerRightContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    marginRight: 14,
+  },
+  headerGearBtn: {
+    backgroundColor: COLORS.cardInner,
+    borderWidth: 1.5,
+    borderColor: COLORS.slotBorder,
+    borderTopColor: COLORS.slotBorderTopLeft,
+    borderLeftColor: COLORS.slotBorderTopLeft,
+    borderBottomColor: COLORS.slotBorderBottomRight,
+    borderRightColor: COLORS.slotBorderBottomRight,
+    padding: 5,
+    borderRadius: 6,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   headerDisclaimerBtn: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 4,
-    marginRight: 14,
-    backgroundColor: COLORS.cardInner,
+    backgroundColor: COLORS.badgePrimaryBg,
     borderWidth: 1,
-    borderColor: COLORS.border,
+    borderColor: COLORS.badgePrimaryBorder,
     paddingHorizontal: 8,
-    paddingVertical: 4,
+    paddingVertical: 5,
     borderRadius: 6,
   },
   headerDisclaimerText: {
     fontFamily: MONO_FONT,
     fontSize: 9,
-    fontWeight: '700',
-    color: COLORS.text,
-    letterSpacing: 0.5,
+    fontWeight: '800',
+    color: COLORS.badgePrimaryText,
+    letterSpacing: 0.6,
   },
 });

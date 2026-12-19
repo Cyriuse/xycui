@@ -1,8 +1,8 @@
 import React from 'react';
-import { StyleSheet, Text, View, Pressable, ScrollView, Platform } from 'react-native';
+import { StyleSheet, Text, View, Pressable, ScrollView } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
 import { router } from 'expo-router';
-import { ShieldAlert, X, RotateCcw, Info, Terminal, Sparkles, CheckCircle2 } from 'lucide-react-native';
+import { ShieldAlert, X, RotateCcw, Terminal, CheckCircle2 } from 'lucide-react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { COLORS, MONO_FONT, SHARED_STYLES } from '../src/constants/theme';
 import { INITIAL_WORLD_TIMERS, INITIAL_VEND_ITEMS } from '../src/constants/gtData';
@@ -24,7 +24,7 @@ export default function InfoModalScreen() {
       {/* Header */}
       <View style={styles.header}>
         <View style={styles.headerTitleRow}>
-          <Terminal size={18} color={COLORS.text} />
+          <Terminal size={18} color={COLORS.goldActive} />
           <Text style={styles.headerTitle}>[xycui] // SYSTEM INFO</Text>
         </View>
         <Pressable onPress={() => router.back()} style={styles.closeButton}>
@@ -36,7 +36,7 @@ export default function InfoModalScreen() {
         {/* Ban-Safe Badge Banner */}
         <View style={styles.complianceCard}>
           <View style={styles.complianceHeader}>
-            <ShieldAlert size={20} color={COLORS.invertedText} />
+            <ShieldAlert size={20} color={COLORS.badgePrimaryText} />
             <Text style={styles.complianceBadgeText}>100% BAN-SAFE UTILITY</Text>
           </View>
           <Text style={styles.complianceDescription}>
@@ -63,7 +63,7 @@ export default function InfoModalScreen() {
           </View>
           <View style={styles.infoRow}>
             <Text style={styles.infoKey}>Design System:</Text>
-            <Text style={styles.infoVal}>Pure Monochrome / Zinc</Text>
+            <Text style={styles.infoVal}>Growtopia Dialog Slate & Gold</Text>
           </View>
           <View style={styles.infoRow}>
             <Text style={styles.infoKey}>Platform Target:</Text>
@@ -76,7 +76,7 @@ export default function InfoModalScreen() {
           <Text style={SHARED_STYLES.sectionLabel}>[ COMPANION SUITE MODULES ]</Text>
           
           <View style={styles.moduleItem}>
-            <CheckCircle2 size={14} color={COLORS.text} />
+            <CheckCircle2 size={14} color={COLORS.goldActive} />
             <View style={styles.moduleTextContainer}>
               <Text style={styles.moduleTitle}>1. Farm Engine & Multi-World Timers</Text>
               <Text style={styles.moduleDesc}>Accurate seed returns, Harvester fuel math, ATOW, and live ticking timers.</Text>
@@ -84,7 +84,7 @@ export default function InfoModalScreen() {
           </View>
 
           <View style={styles.moduleItem}>
-            <CheckCircle2 size={14} color={COLORS.text} />
+            <CheckCircle2 size={14} color={COLORS.goldActive} />
             <View style={styles.moduleTextContainer}>
               <Text style={styles.moduleTitle}>2. Reverse Mass Craft & 3-Slot Book</Text>
               <Text style={styles.moduleDesc}>Step-by-step tree breakdown with seed loss buffer, Chem, Crystal, and Sewing recipes.</Text>
@@ -92,7 +92,7 @@ export default function InfoModalScreen() {
           </View>
 
           <View style={styles.moduleItem}>
-            <CheckCircle2 size={14} color={COLORS.text} />
+            <CheckCircle2 size={14} color={COLORS.goldActive} />
             <View style={styles.moduleTextContainer}>
               <Text style={styles.moduleTitle}>3. Interactive Simulator Suite</Text>
               <Text style={styles.moduleDesc}>Startopia academy solver and surgery malady mini-game simulator.</Text>
@@ -100,7 +100,7 @@ export default function InfoModalScreen() {
           </View>
 
           <View style={styles.moduleItem}>
-            <CheckCircle2 size={14} color={COLORS.text} />
+            <CheckCircle2 size={14} color={COLORS.goldActive} />
             <View style={styles.moduleTextContainer}>
               <Text style={styles.moduleTitle}>4. 12-Month Events & Role Tracker</Text>
               <Text style={styles.moduleDesc}>Early prep playbook, Comet countdown, and active 6-day Role cycle monitor.</Text>
@@ -116,7 +116,7 @@ export default function InfoModalScreen() {
           ]}
           onPress={handleResetDemoData}
         >
-          <RotateCcw size={16} color={COLORS.text} />
+          <RotateCcw size={16} color={COLORS.goldActive} />
           <Text style={styles.resetButtonText}>RESET DEMO WORLD TIMERS & STOCK</Text>
         </Pressable>
 
@@ -139,7 +139,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     paddingHorizontal: 16,
     paddingVertical: 14,
-    borderBottomWidth: 1,
+    borderBottomWidth: 2,
     borderBottomColor: COLORS.border,
     backgroundColor: COLORS.card,
   },
@@ -152,23 +152,29 @@ const styles = StyleSheet.create({
     fontFamily: MONO_FONT,
     fontSize: 13,
     fontWeight: '800',
-    color: COLORS.text,
+    color: COLORS.gold,
     letterSpacing: 1.1,
   },
   closeButton: {
     padding: 6,
     borderRadius: 6,
     backgroundColor: COLORS.cardInner,
-    borderWidth: 1,
-    borderColor: COLORS.border,
+    borderWidth: 1.5,
+    borderColor: COLORS.slotBorder,
+    borderTopColor: COLORS.slotBorderTopLeft,
+    borderLeftColor: COLORS.slotBorderTopLeft,
+    borderBottomColor: COLORS.slotBorderBottomRight,
+    borderRightColor: COLORS.slotBorderBottomRight,
   },
   content: {
     padding: 16,
     paddingBottom: 40,
   },
   complianceCard: {
-    backgroundColor: COLORS.invertedBg,
-    borderRadius: 10,
+    backgroundColor: COLORS.badgePrimaryBg,
+    borderWidth: 1.5,
+    borderColor: COLORS.badgePrimaryBorder,
+    borderRadius: 8,
     padding: 14,
     marginBottom: 16,
   },
@@ -182,14 +188,14 @@ const styles = StyleSheet.create({
     fontFamily: MONO_FONT,
     fontSize: 12,
     fontWeight: '900',
-    color: COLORS.invertedText,
+    color: COLORS.badgePrimaryText,
     letterSpacing: 1.2,
   },
   complianceDescription: {
     fontFamily: MONO_FONT,
     fontSize: 11,
     lineHeight: 16,
-    color: COLORS.invertedText,
+    color: COLORS.badgePrimaryText,
     fontWeight: '500',
   },
   infoRow: {
@@ -197,7 +203,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     paddingVertical: 6,
     borderBottomWidth: 1,
-    borderBottomColor: COLORS.cardInner,
+    borderBottomColor: COLORS.slotBorder,
   },
   infoKey: {
     fontFamily: MONO_FONT,
@@ -208,7 +214,7 @@ const styles = StyleSheet.create({
     fontFamily: MONO_FONT,
     fontSize: 11,
     fontWeight: '700',
-    color: COLORS.text,
+    color: COLORS.gold,
   },
   moduleItem: {
     flexDirection: 'row',
@@ -216,7 +222,7 @@ const styles = StyleSheet.create({
     gap: 10,
     paddingVertical: 8,
     borderBottomWidth: 1,
-    borderBottomColor: COLORS.cardInner,
+    borderBottomColor: COLORS.slotBorder,
   },
   moduleTextContainer: {
     flex: 1,
@@ -225,7 +231,7 @@ const styles = StyleSheet.create({
     fontFamily: MONO_FONT,
     fontSize: 12,
     fontWeight: '700',
-    color: COLORS.text,
+    color: COLORS.gold,
     marginBottom: 2,
   },
   moduleDesc: {
@@ -236,8 +242,12 @@ const styles = StyleSheet.create({
   },
   resetButton: {
     backgroundColor: COLORS.cardInner,
-    borderWidth: 1,
-    borderColor: COLORS.borderLight,
+    borderWidth: 1.5,
+    borderColor: COLORS.slotBorder,
+    borderTopColor: COLORS.slotBorderTopLeft,
+    borderLeftColor: COLORS.slotBorderTopLeft,
+    borderBottomColor: COLORS.slotBorderBottomRight,
+    borderRightColor: COLORS.slotBorderBottomRight,
     borderRadius: 8,
     paddingVertical: 12,
     flexDirection: 'row',
@@ -251,7 +261,7 @@ const styles = StyleSheet.create({
     fontFamily: MONO_FONT,
     fontSize: 11,
     fontWeight: '800',
-    color: COLORS.text,
+    color: COLORS.gold,
     letterSpacing: 0.8,
   },
   footerDisclaimer: {

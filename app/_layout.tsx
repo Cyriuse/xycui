@@ -23,7 +23,7 @@ const CustomDarkTheme = {
     card: COLORS.card,
     text: COLORS.text,
     border: COLORS.border,
-    primary: COLORS.invertedBg,
+    primary: COLORS.goldActive,
   },
 };
 
@@ -45,6 +45,14 @@ export default function RootLayout() {
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
         <Stack.Screen
           name="modal"
+          options={{
+            presentation: 'modal',
+            headerShown: false,
+            contentStyle: { backgroundColor: COLORS.bg },
+          }}
+        />
+        <Stack.Screen
+          name="settings"
           options={{
             presentation: 'modal',
             headerShown: false,
